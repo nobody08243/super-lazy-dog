@@ -10,7 +10,7 @@ Author: **nobody08243 & AI** · License: MIT
 
 A small Carpet add-on that packs 9 independent rules for the "annoying" blocks: blast waterlogged blocks, blow up obsidian and ancient debris, let flowing lava meet water sideways without cobblestone, or turn 5 unbreakable blocks into ghost blocks. Every rule is **off by default** and every effect is checked at runtime, so switching a rule off gives you 100 % vanilla behaviour again.
 
-> The ghost block behaviour is modelled on the `transparentNightmarishBlock` rule of [Carpet-Igny-Addition](https://github.com/liuyuexiaoyu1/Carpet-Igny-Addition) by GitHub author **liuyuexiaoyu1**; the ghost rules carry the author's name in their display name.
+> **What is adapted from someone else:** the 5 ghost-block rules (`buddingAmethystGhost`, `trialSpawnerGhost`, `vaultGhost`, `reinforcedDeepslateGhost`, `endPortalFrameGhost`) and the piston-restore mechanism are adapted from the `transparentNightmarishBlock` rule of [Carpet-Igny-Addition](https://github.com/liuyuexiaoyu1/Carpet-Igny-Addition) by GitHub author **liuyuexiaoyu1**; those rules carry the author's name in their display name. Everything else (blast rules, lava/water rule, commands, translations) is original work for this mod. Full table: [Credits & attribution](#credits--attribution).
 
 ## Requirements
 
@@ -157,8 +157,15 @@ super-lazy-dog-1.1.0/
         └── assets/super-lazy-dog/{icon.png, lang/zh_cn.json, lang/en_us.json}
 ```
 
-## Credits
+## Credits & attribution
 
-- Ghost block behaviour: [Carpet-Igny-Addition](https://github.com/liuyuexiaoyu1/Carpet-Igny-Addition) by **liuyuexiaoyu1** (`transparentNightmarishBlock`).
-- [Fabric Carpet](https://github.com/gnembon/fabric-carpet) by gnembon and contributors.
-- Icon: Carpet's icon with a black-and-white "lazy" badge added on the top-right corner.
+Which part of this mod comes from where:
+
+| Content in this mod | Adapted from | Author / source |
+| --- | --- | --- |
+| The 5 ghost-block rules (`buddingAmethystGhost`, `trialSpawnerGhost`, `vaultGhost`, `reinforcedDeepslateGhost`, `endPortalFrameGhost`): non-player entities and pistons pass through, cannot be mined or blown up, no redstone — plus the "put the block back after a piston passes" mechanism (`GhostRestore`) | the `transparentNightmarishBlock` rule of [Carpet-Igny-Addition](https://github.com/liuyuexiaoyu1/Carpet-Igny-Addition) | **liuyuexiaoyu1** (GitHub) |
+| Icon / cover (`docs/cover.png`, `assets/super-lazy-dog/icon.png`) | Fabric Carpet's own icon (`assets/carpet/icon.png`), with a black-and-white "lazy" badge added on the top-right corner | Fabric Carpet by gnembon and contributors; badge by nobody08243 & AI |
+| Everything else: `waterloggedBlocksBlastable`, `obsidianBlastResistanceOne`, `ancientDebrisBlastResistanceOne`, `lavaWaterNoStone`, the `/carpet super-lazy-dog` command view, translations | original work for this mod | nobody08243 & AI |
+
+- The 5 ghost rules carry the reference author's GitHub name in their display name, e.g. `Ghost Budding Amethyst (liuyuexiaoyu1)`.
+- Required dependency (not bundled in the jar): [Fabric Carpet](https://github.com/gnembon/fabric-carpet) by gnembon and contributors — rules are registered and toggled through Carpet. The copy under `libs/` is only used for compiling.

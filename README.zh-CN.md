@@ -10,7 +10,7 @@ Minecraft **1.21.11** · Fabric · **Carpet 附属模组**
 
 一个 Carpet 附属小模组，把 9 个互不影响的开关收在一起：让含水方块能被炸掉、让黑曜石和远古残骸能被 TNT 炸掉、让流动岩浆水平碰水不再生成圆石，或者把 5 种「拆不掉」的方块变成幽灵方块。所有规则**默认全关**，效果全部在运行时按开关判断，关掉后和原版一模一样。
 
-> 幽灵方块效果参考 GitHub 作者 **liuyuexiaoyu1** 的 [Carpet-Igny-Addition](https://github.com/liuyuexiaoyu1/Carpet-Igny-Addition) 的 `transparentNightmarishBlock` 规则，幽灵规则的显示名里也带上了作者名字。
+> **哪些内容改自别人：** 5 个幽灵方块规则（`buddingAmethystGhost`、`trialSpawnerGhost`、`vaultGhost`、`reinforcedDeepslateGhost`、`endPortalFrameGhost`）以及「活塞穿过后把方块原样放回」的机制，改自 GitHub 作者 **liuyuexiaoyu1** 的 [Carpet-Igny-Addition](https://github.com/liuyuexiaoyu1/Carpet-Igny-Addition) 里的 `transparentNightmarishBlock` 规则，这几条规则的显示名里也带上了作者名字。其余内容（爆炸规则、岩浆与水规则、命令、翻译）都是本模组原创。完整对照见文末「内容来源 / 致谢」。
 
 ## 依赖
 
@@ -154,8 +154,15 @@ super-lazy-dog-1.1.0/
         └── assets/super-lazy-dog/{icon.png, lang/zh_cn.json, lang/en_us.json}
 ```
 
-## 致谢
+## 内容来源 / 致谢
 
-- 幽灵方块效果参考 [Carpet-Igny-Addition](https://github.com/liuyuexiaoyu1/Carpet-Igny-Addition)（作者 liuyuexiaoyu1）的 `transparentNightmarishBlock` 规则。
-- [Fabric Carpet](https://github.com/gnembon/fabric-carpet)（作者 gnembon 及贡献者）。
-- 图标：Carpet 原版封面右上角加了一枚黑白「lazy」徽标。
+本模组哪部分内容改自哪里：
+
+| 本模组的内容 | 改自 | 作者 / 来源 |
+| --- | --- | --- |
+| 5 个幽灵方块规则（`buddingAmethystGhost`、`trialSpawnerGhost`、`vaultGhost`、`reinforcedDeepslateGhost`、`endPortalFrameGhost`）：玩家以外的实体和活塞可穿过、挖不动、炸不掉、不导红石，以及「活塞穿过后把方块原样放回」的机制（`GhostRestore`） | [Carpet-Igny-Addition](https://github.com/liuyuexiaoyu1/Carpet-Igny-Addition) 的 `transparentNightmarishBlock` 规则 | **liuyuexiaoyu1**（GitHub） |
+| 图标 / 封面（`docs/cover.png`、`assets/super-lazy-dog/icon.png`） | Fabric Carpet 的图标（`assets/carpet/icon.png`），在右上角加了一枚黑白「lazy」徽标 | Fabric Carpet 作者 gnembon 及贡献者；徽标由 nobody08243 & AI 绘制 |
+| 其余全部内容：`waterloggedBlocksBlastable`、`obsidianBlastResistanceOne`、`ancientDebrisBlastResistanceOne`、`lavaWaterNoStone`、`/carpet super-lazy-dog` 命令视图、中英文翻译 | 本模组原创 | nobody08243 & AI |
+
+- 5 个幽灵规则的显示名里带上了参考作者的 GitHub 名字，例如「紫水晶母岩幽灵化（liuyuexiaoyu1）」。
+- 必需的前置模组（没有打进本模组的 jar）：[Fabric Carpet](https://github.com/gnembon/fabric-carpet)（作者 gnembon 及贡献者）——规则靠 Carpet 注册和切换；`libs/` 里的那份只在编译时用。
