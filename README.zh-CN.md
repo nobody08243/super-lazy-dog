@@ -1,0 +1,161 @@
+# Super Lazy Dog
+
+[English](README.md) | **简体中文**
+
+![cover](docs/cover.png)
+
+Minecraft **1.21.11** · Fabric · **Carpet 附属模组**
+
+作者：**nobody08243 & AI** · 协议：MIT
+
+一个 Carpet 附属小模组，把 9 个互不影响的开关收在一起：让含水方块能被炸掉、让黑曜石和远古残骸能被 TNT 炸掉、让流动岩浆水平碰水不再生成圆石，或者把 5 种「拆不掉」的方块变成幽灵方块。所有规则**默认全关**，效果全部在运行时按开关判断，关掉后和原版一模一样。
+
+> 幽灵方块效果参考 GitHub 作者 **liuyuexiaoyu1** 的 [Carpet-Igny-Addition](https://github.com/liuyuexiaoyu1/Carpet-Igny-Addition) 的 `transparentNightmarishBlock` 规则，幽灵规则的显示名里也带上了作者名字。
+
+## 依赖
+
+| 名称 | 版本 | 说明 |
+| --- | --- | --- |
+| Minecraft | 1.21.11 | |
+| Fabric Loader | ≥ 0.18.2 | |
+| Fabric Carpet | 1.21.11 对应的 1.4.194 及以上 | 规则靠 Carpet 注册和切换 |
+| Fabric API | 不需要 | 本模组不依赖 |
+| Java | 21 及以上 | |
+
+## 安装
+
+1. 装好对应 Minecraft 1.21.11 的 Fabric Loader 和 Fabric Carpet。
+2. 把 `super-lazy-dog-1.1.0.jar` 放进 `mods` 文件夹。
+3. 启动游戏 / 服务器，用 `/carpet` 命令开关规则（见[命令](#命令)）。
+
+所有规则都是服务端逻辑（单人游戏里由内置服务端执行）。模组没有任何渲染、HUD 和网络包，在服务器上玩时只需要装在服务端。
+
+## 规则一览（默认全部 `false`）
+
+| 规则名 | 显示名 | 作用 |
+| --- | --- | --- |
+| `waterloggedBlocksBlastable` | 含水方块可以被炸掉 | 含水方块被爆炸炸到时不再被里面的水挡住（原版水的爆炸抗性是 100，会把爆炸能量吃光），和其他方块一样被炸掉 |
+| `obsidianBlastResistanceOne` | 黑曜石爆炸抗性改为 1 | 黑曜石、哭泣的黑曜石的爆炸抗性从 1200 变成 1，TNT 能炸掉它们 |
+| `ancientDebrisBlastResistanceOne` | 远古残骸爆炸抗性改为 1 | 远古残骸（下界残骸）的爆炸抗性从 1200 变成 1，TNT 能炸掉它 |
+| `lavaWaterNoStone` | 流动岩浆水平碰水不生成圆石 | 流动岩浆的前后左右碰到水时不再变成圆石。水在流动岩浆正上方时仍会变成圆石；黑曜石、石头、玄武岩照原版生成 |
+| `buddingAmethystGhost` | 紫水晶母岩幽灵化（liuyuexiaoyu1） | 紫水晶母岩变成幽灵方块 |
+| `trialSpawnerGhost` | 试炼刷怪笼幽灵化（liuyuexiaoyu1） | 试炼刷怪笼变成幽灵方块 |
+| `vaultGhost` | 宝库幽灵化（liuyuexiaoyu1） | 宝库变成幽灵方块（普通宝库和不祥宝库共用一个开关） |
+| `reinforcedDeepslateGhost` | 强化深板岩幽灵化（liuyuexiaoyu1） | 强化深板岩变成幽灵方块 |
+| `endPortalFrameGhost` | 末地传送门框架幽灵化（liuyuexiaoyu1） | 末地传送门框架变成幽灵方块 |
+
+### 幽灵方块的效果
+
+幽灵方块看起来还在原地，但：
+
+- **玩家以外的实体**（生物、掉落物、弹射物、下落方块……）直接穿过去；玩家照常会撞到，也能站在上面。
+- **活塞能穿过去**：活塞直接推进方块所在的位置，约 1 秒（20 tick）后方块原样放回，方块实体里的数据（宝库战利品表、试炼刷怪笼状态等）一起保留。
+- **玩家挖不动**（挖掘速度 -1）。
+- **炸不掉**（爆炸抗性 1200，和黑曜石一样）。
+- **不导红石**。
+
+5 种方块各有一个开关，互不影响。
+
+### 岩浆与水（`lavaWaterNoStone`）
+
+| 情形 | 规则关（原版） | 规则开 |
+| --- | --- | --- |
+| 流动岩浆**前后左右**贴着水 | 圆石 | 不生成圆石，岩浆保持岩浆、水保持水 |
+| 水在流动岩浆**正上方** | 圆石 | 圆石（不变） |
+| 岩浆源贴着水 | 黑曜石 | 黑曜石（不变） |
+| 岩浆流到水上方 | 水变石头 | 水变石头（不变） |
+| 灵魂土 + 蓝冰 + 岩浆 | 玄武岩 | 玄武岩（不变） |
+
+两种流体照常流进空气，只去掉了「流动岩浆水平贴水 → 圆石」这一条。
+
+## 命令
+
+9 条规则注册在 Carpet 主管理器里，所以 `/carpet`、`/carpet list`、`/carpet <规则名> <值>` 和别的 Carpet 附属模组一样能用。另外还有一个只看本模组规则的过滤入口 `/carpet super-lazy-dog`：
+
+```
+/carpet super-lazy-dog                          # 只看本模组当前被改过的规则
+/carpet super-lazy-dog list                     # 只列本模组全部 9 条规则
+/carpet super-lazy-dog <规则名>                 # 看这条规则的说明和当前值
+/carpet super-lazy-dog <规则名> true|false      # 切换（临时，重启世界/服务器后失效；聊天栏会出 [Change permanently?]）
+/carpet super-lazy-dog setDefault <规则名> true # 设为永久
+/carpet super-lazy-dog removeDefault <规则名>   # 取消永久
+```
+
+- `/super-lazy-dog ...` 是等价的别名。
+- 需要 OP 权限（单人游戏要在开档时开作弊）；规则名可以按 Tab 补全。
+- 永久设置：走 `/carpet` 的写进 `carpet.conf`，走 `/carpet super-lazy-dog` 的写进 `super-lazy-dog.conf`，两个文件都在存档文件夹里。
+
+例：`/carpet super-lazy-dog buddingAmethystGhost true`
+
+## 关掉开关 = 完全原版
+
+所有效果都是运行时按开关判断（Mixin 里读开关，不修改方块属性字段、不动注册表），所以：
+
+- 任何时刻把开关关掉，方块立刻恢复原版行为（爆炸抗性、挖掘速度、碰撞箱、活塞行为、导红石全部按原版走）；
+- 不装本模组，或者所有开关都关着时，游戏里不会有任何区别。
+
+### 实测
+
+用成品 jar 在服务端逐项测过（关 / 开对比）：
+
+| 场景 | 关 | 开 |
+| --- | --- | --- |
+| TNT 炸含水台阶 | 台阶存活（原版水吸收爆炸） | 台阶被炸毁 |
+| TNT 炸黑曜石 / 哭泣的黑曜石 | 存活 | 两个都被炸毁（`obsidianBlastResistanceOne`） |
+| TNT 炸远古残骸 | 存活 | 被炸毁（`ancientDebrisBlastResistanceOne`） |
+| TNT 炸紫水晶母岩 | 被炸毁（原版） | 存活（抗性 1200） |
+| 沙子落在紫水晶母岩 / 试炼刷怪笼 / 宝库 / 强化深板岩 / 末地传送门框架上 | 停在方块上方 | 穿过去落到地面 |
+| 活塞推紫水晶母岩 / 宝库 | 推不动 | 直接穿过，收回约 1 秒后方块和方块实体数据原样放回 |
+| 流动岩浆**水平**贴着水 | 变成圆石 | 保持岩浆（不生成圆石），水也保持水 |
+| 水在流动岩浆**正上方** | 变成圆石 | 变成圆石（不变） |
+| 岩浆源贴着水 | 变成黑曜石 | 变成黑曜石（不变） |
+| 岩浆流到水上方 | 水变成石头 | 水变成石头（不变） |
+| 灵魂土 + 蓝冰 + 岩浆 | 变成玄武岩 | 变成玄武岩（不变） |
+
+## 已知限制
+
+- 活塞穿过时的保护记录只存在内存里：约 1 秒后放回；如果服务器正好在这 1 秒内关闭，被移走的方块不会自动放回。
+- 幽灵方块只有上面 5 种方块；紫水晶芽 / 紫水晶簇不算在内。
+- `lavaWaterNoStone` 只管「流动岩浆水平贴水 → 圆石」；水在流动岩浆正上方、黑曜石、石头、玄武岩的生成逻辑全部走原版。
+- 该开关打开时，岩浆格不会被侧面或上方流来的水替换掉（两处兜底；原版是靠先凝固成圆石挡住这一步的），岩浆和水照常流进空气。
+
+## 从源码构建
+
+```
+cd super-lazy-dog-1.1.0
+export JAVA_HOME=<JDK 21+>
+export PATH=<Gradle 9.8.2+>/bin:$JAVA_HOME/bin:$PATH
+gradle build --console=plain
+```
+
+产物在 `build/libs/super-lazy-dog-1.1.0.jar`（`-sources.jar` 不用装）。`libs/` 里是编译用的 Carpet jar，属于 Carpet 自己的文件（遵循 Carpet 的协议），只在构建时需要。
+
+移植到其他 Minecraft 版本：看 [PORTING.md](PORTING.md)。版本号在 `gradle.properties`，方块引用在 `SldBlockCompat`，Mixin 注入点在移植文档里列了清单。
+
+## 目录结构
+
+```
+super-lazy-dog-1.1.0/
+├── build.gradle / gradle.properties      版本号、MC 版本、Carpet 版本都在这里
+├── libs/fabric-carpet-1.21.11-1.4.194+v251223.jar   编译用 Carpet 本体
+├── docs/cover.png                        模组封面 / 图标
+├── PORTING.md                            移植到新 MC 版本的步骤
+└── src/main/
+    ├── java/com/superlazydog/
+    │   ├── SuperLazyDogMod.java          入口：注册 Carpet 扩展
+    │   ├── SldExtension.java             CarpetExtension：注册规则 + 读取 lang + 命令镜像
+    │   ├── SldSettings.java              9 条规则的开关（默认全 false）
+    │   ├── compat/SldBlockCompat.java    唯一直接点名具体方块的地方
+    │   ├── ghost/GhostRestore.java       活塞穿过幽灵方块后的「原样放回」
+    │   └── mixins/                       8 个 Mixin（见 PORTING.md）
+    └── resources/
+        ├── fabric.mod.json
+        ├── super-lazy-dog.mixins.json
+        └── assets/super-lazy-dog/{icon.png, lang/zh_cn.json, lang/en_us.json}
+```
+
+## 致谢
+
+- 幽灵方块效果参考 [Carpet-Igny-Addition](https://github.com/liuyuexiaoyu1/Carpet-Igny-Addition)（作者 liuyuexiaoyu1）的 `transparentNightmarishBlock` 规则。
+- [Fabric Carpet](https://github.com/gnembon/fabric-carpet)（作者 gnembon 及贡献者）。
+- 图标：Carpet 原版封面右上角加了一枚黑白「lazy」徽标。

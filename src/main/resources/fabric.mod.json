@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "super-lazy-dog",
+  "version": "${version}",
+  "name": "Super Lazy Dog",
+  "description": "Carpet 附属模组。9 个独立开关，默认全关（关着 = 原版）：含水方块可以被炸掉；黑曜石/哭泣的黑曜石、远古残骸的爆炸抗性各自可改为 1；流动岩浆水平碰水不生成圆石；紫水晶母岩、试炼刷怪笼、宝库、强化深板岩、末地传送门框架可设为幽灵方块（玩家以外的实体和活塞能穿过，玩家挖不动、TNT 炸不掉）。幽灵方块效果参考 GitHub 作者 liuyuexiaoyu1 的 Carpet-Igny-Addition。",
+  "authors": [
+    "nobody08243 & AI"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/super-lazy-dog/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.superlazydog.SuperLazyDogMod"
+    ]
+  },
+  "mixins": [
+    "super-lazy-dog.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.2",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "carpet": ">=1.4.194"
+  }
+}

@@ -1,0 +1,164 @@
+# Super Lazy Dog
+
+**English** | [简体中文](README.zh-CN.md)
+
+![cover](docs/cover.png)
+
+Minecraft **1.21.11** · Fabric · **Carpet add-on**
+
+Author: **nobody08243 & AI** · License: MIT
+
+A small Carpet add-on that packs 9 independent rules for the "annoying" blocks: blast waterlogged blocks, blow up obsidian and ancient debris, let flowing lava meet water sideways without cobblestone, or turn 5 unbreakable blocks into ghost blocks. Every rule is **off by default** and every effect is checked at runtime, so switching a rule off gives you 100 % vanilla behaviour again.
+
+> The ghost block behaviour is modelled on the `transparentNightmarishBlock` rule of [Carpet-Igny-Addition](https://github.com/liuyuexiaoyu1/Carpet-Igny-Addition) by GitHub author **liuyuexiaoyu1**; the ghost rules carry the author's name in their display name.
+
+## Requirements
+
+| Component | Version | Notes |
+| --- | --- | --- |
+| Minecraft | 1.21.11 | |
+| Fabric Loader | ≥ 0.18.2 | |
+| Fabric Carpet | 1.4.194 or newer for 1.21.11 | rules are registered through Carpet and toggled with Carpet commands |
+| Fabric API | not required | the mod does not depend on it |
+| Java | 21 or newer | |
+
+## Installation
+
+1. Install Fabric Loader and Fabric Carpet for Minecraft 1.21.11.
+2. Put `super-lazy-dog-1.1.0.jar` into your `mods` folder.
+3. Start the game / server and toggle rules with the `/carpet` commands (see [Commands](#commands)).
+
+All rules are server-side logic (in single-player the integrated server runs them). The mod adds no rendering, no HUD and no network packets, so on a server it only has to be installed on the server side.
+
+## Rules
+
+All 9 rules default to `false`.
+
+| Rule | Display name | What it does |
+| --- | --- | --- |
+| `waterloggedBlocksBlastable` | Waterlogged Blocks Can Be Blasted | Waterlogged blocks are destroyed by TNT and other explosions like normal blocks — the water inside no longer shields them (vanilla takes water's blast resistance of 100, which eats the whole explosion) |
+| `obsidianBlastResistanceOne` | Obsidian Blast Resistance = 1 | Obsidian and crying obsidian blast resistance becomes 1 instead of 1200, so TNT can destroy them |
+| `ancientDebrisBlastResistanceOne` | Ancient Debris Blast Resistance = 1 | Ancient debris blast resistance becomes 1 instead of 1200, so TNT can destroy it |
+| `lavaWaterNoStone` | Flowing Lava Next to Water Makes No Cobblestone | Flowing lava no longer turns into cobblestone when water touches it from the side. Water above flowing lava still makes cobblestone; obsidian, stone and basalt are made as in vanilla |
+| `buddingAmethystGhost` | Ghost Budding Amethyst (liuyuexiaoyu1) | Budding amethyst becomes a ghost block |
+| `trialSpawnerGhost` | Ghost Trial Spawner (liuyuexiaoyu1) | Trial spawner becomes a ghost block |
+| `vaultGhost` | Ghost Vault (liuyuexiaoyu1) | Vault becomes a ghost block (covers both the normal vault and the ominous vault) |
+| `reinforcedDeepslateGhost` | Ghost Reinforced Deepslate (liuyuexiaoyu1) | Reinforced deepslate becomes a ghost block |
+| `endPortalFrameGhost` | Ghost End Portal Frame (liuyuexiaoyu1) | End portal frame becomes a ghost block |
+
+### Ghost blocks
+
+A ghost block still looks the same and stays where it is, but:
+
+- **Entities other than the player** (mobs, items, projectiles, falling blocks, …) pass straight through it; the player still collides with it normally and can stand on it.
+- **Pistons pass through it**: the piston pushes into the block's space, and about 1 second (20 ticks) later the block is put back exactly as it was, including block-entity data (vault loot tables, trial spawner state, …).
+- **Cannot be mined** by the player (destroy speed -1).
+- **Cannot be blown up** (blast resistance 1200, the same as obsidian).
+- **Does not conduct redstone**.
+
+Each of the 5 blocks has its own switch and they do not affect each other.
+
+### Lava + water behaviour (`lavaWaterNoStone`)
+
+| Situation | Rule off (vanilla) | Rule on |
+| --- | --- | --- |
+| Flowing lava touches water from the side | Cobblestone | Nothing happens: lava stays lava, water stays water |
+| Water directly above flowing lava | Cobblestone | Cobblestone (unchanged) |
+| Lava source touches water | Obsidian | Obsidian (unchanged) |
+| Lava flows down onto water | That water turns into stone | Stone (unchanged) |
+| Soul soil + blue ice + lava | Basalt | Basalt (unchanged) |
+
+Both fluids keep flowing into air normally; only the sideways flowing-lava → cobblestone conversion is removed.
+
+## Commands
+
+The 9 rules are registered into Carpet's main settings manager, so `/carpet`, `/carpet list` and `/carpet <rule> <value>` work exactly like for any other Carpet add-on. In addition the mod provides a filtered view under `/carpet super-lazy-dog` that lists only this mod's rules:
+
+```
+/carpet super-lazy-dog                          # only the rules of this mod that are currently modified
+/carpet super-lazy-dog list                     # all 9 rules of this mod
+/carpet super-lazy-dog <rule>                   # description and current value of one rule
+/carpet super-lazy-dog <rule> true|false        # toggle (temporary until world/server restart; chat offers [Change permanently?])
+/carpet super-lazy-dog setDefault <rule> true   # make the value permanent
+/carpet super-lazy-dog removeDefault <rule>     # undo the permanent value
+```
+
+- `/super-lazy-dog ...` is an equivalent alias.
+- Op permission is required (enable cheats in single-player).
+- Rule names tab-complete.
+- Permanent values: set through `/carpet` they go to `carpet.conf`, set through `/carpet super-lazy-dog` they go to `super-lazy-dog.conf` (both in the world folder).
+
+Example: `/carpet super-lazy-dog buddingAmethystGhost true`
+
+## Turning everything off = vanilla
+
+Every effect is evaluated at runtime from the rule switches (the mixins read the switches; no block properties or registries are modified), so:
+
+- switching a rule off restores vanilla behaviour immediately (blast resistance, destroy speed, collision shape, piston behaviour, redstone);
+- with the mod removed, or with every rule off, the game behaves exactly like vanilla.
+
+### Verified behaviour
+
+Tested on a dedicated server with the built jar, rule off vs. rule on:
+
+| Scenario | Off | On |
+| --- | --- | --- |
+| TNT next to a waterlogged slab | slab survives (vanilla water absorbs the blast) | slab destroyed |
+| TNT next to obsidian / crying obsidian | survives | both destroyed (`obsidianBlastResistanceOne`) |
+| TNT next to ancient debris | survives | destroyed (`ancientDebrisBlastResistanceOne`) |
+| TNT next to budding amethyst | destroyed (vanilla) | survives (resistance 1200) |
+| Sand falling onto budding amethyst / trial spawner / vault / reinforced deepslate / end portal frame | rests on top | falls through to the ground |
+| Piston pushing budding amethyst / vault | cannot push | passes through; block and block-entity data are restored ~1 s after the piston retracts |
+| Flowing lava next to water (sideways) | cobblestone | lava stays lava, water stays water |
+| Water above flowing lava | cobblestone | cobblestone (unchanged) |
+| Lava source next to water | obsidian | obsidian (unchanged) |
+| Lava flowing onto water | water turns into stone | stone (unchanged) |
+| Soul soil + blue ice + lava | basalt | basalt (unchanged) |
+
+## Known limitations
+
+- Piston restore records live in memory only: the block comes back after about 1 second; if the server shuts down within that second, the moved block is not restored.
+- Only the 5 blocks listed above can become ghost blocks; amethyst buds and clusters are not included.
+- `lavaWaterNoStone` only changes the sideways flowing-lava → cobblestone conversion. Water above flowing lava, obsidian, stone and basalt stay vanilla.
+- With the rule on, a lava cell is not replaced by water flowing in from the side or from above (two guards that vanilla would otherwise get for free from the cobblestone step); lava and water still flow into air normally.
+
+## Building from source
+
+```
+cd super-lazy-dog-1.1.0
+export JAVA_HOME=<JDK 21+>
+export PATH=<Gradle 9.8.2+>/bin:$JAVA_HOME/bin:$PATH
+gradle build --console=plain
+```
+
+The jar is written to `build/libs/super-lazy-dog-1.1.0.jar` (the `-sources.jar` is not needed). `libs/` holds the Carpet jar used for compiling — it is Carpet's own file (under Carpet's license) and is only needed to build.
+
+Porting to another Minecraft version: see [PORTING.md](PORTING.md) (Chinese). Version numbers live in `gradle.properties`, block references in `SldBlockCompat`, and the mixin targets are listed in the porting guide.
+
+## Project layout
+
+```
+super-lazy-dog-1.1.0/
+├── build.gradle / gradle.properties      version numbers, MC version, Carpet version
+├── libs/fabric-carpet-1.21.11-1.4.194+v251223.jar   Carpet jar used for compiling
+├── docs/cover.png                       mod icon / cover
+├── PORTING.md                           how to port to another MC version (Chinese)
+└── src/main/
+    ├── java/com/superlazydog/
+    │   ├── SuperLazyDogMod.java         entry point: registers the Carpet extension
+    │   ├── SldExtension.java            CarpetExtension: rule registration + lang + command mirror
+    │   ├── SldSettings.java             the 9 rule switches (all default false)
+    │   ├── compat/SldBlockCompat.java   the only place that names concrete blocks
+    │   ├── ghost/GhostRestore.java      restores ghost blocks after a piston passes
+    │   └── mixins/                      8 mixins (see PORTING.md)
+    └── resources/
+        ├── fabric.mod.json
+        ├── super-lazy-dog.mixins.json
+        └── assets/super-lazy-dog/{icon.png, lang/zh_cn.json, lang/en_us.json}
+```
+
+## Credits
+
+- Ghost block behaviour: [Carpet-Igny-Addition](https://github.com/liuyuexiaoyu1/Carpet-Igny-Addition) by **liuyuexiaoyu1** (`transparentNightmarishBlock`).
+- [Fabric Carpet](https://github.com/gnembon/fabric-carpet) by gnembon and contributors.
+- Icon: Carpet's icon with a black-and-white "lazy" badge added on the top-right corner.

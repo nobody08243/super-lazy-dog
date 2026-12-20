@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "package": "com.superlazydog.mixins",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BlockMixin",
+    "BlockStateBaseMixin",
+    "ExplosionDamageCalculatorMixin",
+    "FlowingFluidMixin",
+    "LavaFluidMixin",
+    "LevelMixin",
+    "LiquidBlockMixin",
+    "PistonBaseBlockMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
