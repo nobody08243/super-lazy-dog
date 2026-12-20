@@ -14,6 +14,35 @@ A small Carpet add-on that packs 9 independent rules for the "annoying" blocks: 
 
 > **What is adapted from someone else:** the 5 ghost-block rules (`buddingAmethystGhost`, `trialSpawnerGhost`, `vaultGhost`, `reinforcedDeepslateGhost`, `endPortalFrameGhost`) and the piston-restore mechanism are adapted from the `transparentNightmarishBlock` rule of [Carpet-Igny-Addition](https://github.com/liuyuexiaoyu1/Carpet-Igny-Addition) by GitHub author **liuyuexiaoyu1**; those rules carry the author's name in their display name. Everything else (blast rules, lava/water rule, commands, translations) is original work for this mod. Full table: [Credits & attribution](#credits--attribution).
 
+## Download
+
+Every build has the same 9 rules — pick the file that matches your Minecraft version (newest first). Clicking the file name downloads it directly.
+
+| Minecraft | Fabric Carpet | Java | Download | Runtime test |
+| --- | --- | --- | --- | --- |
+| **26.4.1** | >=26.4 | 25 | [`super-lazy-dog-1.1.1-mc26.4.1.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc26.4.1/super-lazy-dog-1.1.1-mc26.4.1.jar) | ✅ |
+| **26.4** | >=26.4 | 25 | [`super-lazy-dog-1.1.1-mc26.4.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc26.4/super-lazy-dog-1.1.1-mc26.4.jar) | ✅ |
+| **26.3** | >=26.3 | 25 | [`super-lazy-dog-1.1.1-mc26.3.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc26.3/super-lazy-dog-1.1.1-mc26.3.jar) | ⚙ |
+| **26.2** | >=26.2 | 25 | [`super-lazy-dog-1.1.1-mc26.2.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc26.2/super-lazy-dog-1.1.1-mc26.2.jar) | ✅ |
+| **26.1.2** | >=26.1 | 25 | [`super-lazy-dog-1.1.1-mc26.1.2.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc26.1.2/super-lazy-dog-1.1.1-mc26.1.2.jar) | ⚙ |
+| **26.1.1** | >=26.1 | 25 | [`super-lazy-dog-1.1.1-mc26.1.1.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc26.1.1/super-lazy-dog-1.1.1-mc26.1.1.jar) | ⚙ |
+| **26.1** | >=26.1 | 25 | [`super-lazy-dog-1.1.1-mc26.1.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc26.1/super-lazy-dog-1.1.1-mc26.1.jar) | ✅ |
+| **1.21.11** | >=1.4.194 | 21 | [`super-lazy-dog-1.1.1-mc1.21.11.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21.11/super-lazy-dog-1.1.1-mc1.21.11.jar) | ✅ |
+| **1.21.10** | >=1.4.188 | 21 | [`super-lazy-dog-1.1.1-mc1.21.10.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21.10/super-lazy-dog-1.1.1-mc1.21.10.jar) | ⚙ |
+| **1.21.9** | >=1.4.185 | 21 | [`super-lazy-dog-1.1.1-mc1.21.9.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21.9/super-lazy-dog-1.1.1-mc1.21.9.jar) | ⚙ |
+| **1.21.8** | >=1.4.177 | 21 | [`super-lazy-dog-1.1.1-mc1.21.8.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21.8/super-lazy-dog-1.1.1-mc1.21.8.jar) | ✅ |
+| **1.21.7** | >=1.4.177 | 21 | [`super-lazy-dog-1.1.1-mc1.21.7.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21.7/super-lazy-dog-1.1.1-mc1.21.7.jar) | ⚙ |
+| **1.21.6** | >=1.4.176 | 21 | [`super-lazy-dog-1.1.1-mc1.21.6.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21.6/super-lazy-dog-1.1.1-mc1.21.6.jar) | ⚙ |
+| **1.21.5** | >=1.4.169 | 21 | [`super-lazy-dog-1.1.1-mc1.21.5.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21.5/super-lazy-dog-1.1.1-mc1.21.5.jar) | ⚙ |
+| **1.21.4** | >=1.4.161 | 21 | [`super-lazy-dog-1.1.1-mc1.21.4.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21.4/super-lazy-dog-1.1.1-mc1.21.4.jar) | ✅ |
+| **1.21.3** | >=1.4.158 | 21 | [`super-lazy-dog-1.1.1-mc1.21.3.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21.3/super-lazy-dog-1.1.1-mc1.21.3.jar) | ⚙ |
+| **1.21.2** | >=1.4.158 | 21 | [`super-lazy-dog-1.1.1-mc1.21.2.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21.2/super-lazy-dog-1.1.1-mc1.21.2.jar) | ⚙ |
+| **1.21.1** | >=1.4.147 | 21 | [`super-lazy-dog-1.1.1-mc1.21.1.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21.1/super-lazy-dog-1.1.1-mc1.21.1.jar) | ⚙ |
+| **1.21** | >=1.4.147 | 21 | [`super-lazy-dog-1.1.1-mc1.21.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21/super-lazy-dog-1.1.1-mc1.21.jar) | ✅ |
+
+- ✅ = smoke-tested on a dedicated server for that version (waterlogged block blasted, obsidian resistance = 1, ghost budding amethyst, rail on ghost end portal frame, sideways lava); ⚙ = compiled and jar-checked only.
+- All files: [Releases](../../releases). How the versions are built: [Multi-version builds](#multi-version-builds).
+
 ## Requirements
 
 | Component | Version | Notes |
@@ -27,7 +56,7 @@ A small Carpet add-on that packs 9 independent rules for the "annoying" blocks: 
 ## Installation
 
 1. Install Fabric Loader and Fabric Carpet for Minecraft 1.21.11.
-2. Put `super-lazy-dog-1.1.1.jar` into your `mods` folder.
+2. Put the jar for your Minecraft version (see [Download](#download), e.g. `super-lazy-dog-1.1.1-mc1.21.11.jar`) into your `mods` folder.
 3. Start the game / server and toggle rules with the `/carpet` commands (see [Commands](#commands)).
 
 All rules are server-side logic (in single-player the integrated server runs them). The mod adds no rendering, no HUD and no network packets, so on a server it only has to be installed on the server side.
@@ -138,6 +167,14 @@ gradle build --console=plain
 ```
 
 The jar is written to `build/libs/super-lazy-dog-1.1.1.jar` (the `-sources.jar` is not needed). `libs/` holds the Carpet jar used for compiling — it is Carpet's own file (under Carpet's license) and is only needed to build.
+
+### Multi-version builds
+
+The same source builds for Minecraft 1.21 … 26.4.1. Everything that differs per version lives in `gradle.properties`: `minecraft_version`, `carpet_version` (the jar in `libs/`, from the [Carpet maven](https://masa.dy.fi/maven/carpet/fabric-carpet/)), `minecraft_depends` / `carpet_depends`, `java_version`, and `mc_unobfuscated`.
+
+- **1.21.x**: Loom plugin `fabric-loom-remap`, Mojang mappings, `java_version=21`.
+- **26.1 / 26.2**: `mc_unobfuscated=true` (Minecraft 26.x is shipped unobfuscated — no mappings) with Loom plugin `fabric-loom`, `java_version=25`, but still the 1.21.x API (old fluid / push-reaction signatures).
+- **26.3+**: same unobfuscated setup, plus copy `src-mc26/` over `src/main/` — those three mixins follow the 26.3 API (`PushReaction.POPPED`, `FluidState`-based `canPassThrough` / `canBeReplacedWith`, no `Fluid.isSame`).
 
 Porting to another Minecraft version: see [PORTING.md](PORTING.md) (Chinese). Version numbers live in `gradle.properties`, block references in `SldBlockCompat`, and the mixin targets are listed in the porting guide.
 
