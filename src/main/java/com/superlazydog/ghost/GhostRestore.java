@@ -3,6 +3,7 @@ package com.superlazydog.ghost;
 import com.superlazydog.compat.SldBlockCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -77,6 +78,21 @@ public final class GhostRestore {
 	}
 
 	// ---- Level 钩子
+
+	/** 这个位置是不是有幽灵方块正在等待放回（活塞刚穿过去、还没放回的那一小会儿）。 */
+	public static boolean isPending(BlockGetter level, BlockPos pos) {
+		if (!(level instanceof Level lvl)) {
+			return false;
+		}
+		synchronized (GhostRestore.class) {
+			Map<BlockPos, Saved> pending = PENDING.get(lvl);
+			if (pending != null && pending.containsKey(pos)) {
+				return true;
+			}
+			Map<BlockPos, Saved> removed = REMOVED.get(lvl);
+			return removed != null && removed.containsKey(pos);
+		}
+	}
 
 	/** Level.setBlock 之前：活塞动作期间，幽灵方块被换掉就记下来。 */
 	public static void onSetBlockHead(Level level, BlockPos pos, BlockState newState) {

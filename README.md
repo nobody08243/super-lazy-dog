@@ -25,7 +25,7 @@ A small Carpet add-on that packs 9 independent rules for the "annoying" blocks: 
 ## Installation
 
 1. Install Fabric Loader and Fabric Carpet for Minecraft 1.21.11.
-2. Put `super-lazy-dog-1.1.0.jar` into your `mods` folder.
+2. Put `super-lazy-dog-1.1.1.jar` into your `mods` folder.
 3. Start the game / server and toggle rules with the `/carpet` commands (see [Commands](#commands)).
 
 All rules are server-side logic (in single-player the integrated server runs them). The mod adds no rendering, no HUD and no network packets, so on a server it only has to be installed on the server side.
@@ -44,7 +44,7 @@ All 9 rules default to `false`.
 | `trialSpawnerGhost` | Ghost Trial Spawner (liuyuexiaoyu1) | Trial spawner becomes a ghost block |
 | `vaultGhost` | Ghost Vault (liuyuexiaoyu1) | Vault becomes a ghost block (covers both the normal vault and the ominous vault) |
 | `reinforcedDeepslateGhost` | Ghost Reinforced Deepslate (liuyuexiaoyu1) | Reinforced deepslate becomes a ghost block |
-| `endPortalFrameGhost` | Ghost End Portal Frame (liuyuexiaoyu1) | End portal frame becomes a ghost block |
+| `endPortalFrameGhost` | Ghost End Portal Frame (liuyuexiaoyu1) | End portal frame becomes a ghost block, and rails can sit on top of it |
 
 ### Ghost blocks
 
@@ -55,6 +55,7 @@ A ghost block still looks the same and stays where it is, but:
 - **Cannot be mined** by the player (destroy speed -1).
 - **Cannot be blown up** (blast resistance 1200, the same as obsidian).
 - **Does not conduct redstone**.
+- **Rails stay on top** (end portal frame only): a vanilla end portal frame is 13/16 high, so rails pop off it. With `endPortalFrameGhost` on, normal / powered / detector / activator rails can be placed on the frame and stay there — also while a piston is passing through the frame and it is temporarily gone.
 
 Each of the 5 blocks has its own switch and they do not affect each other.
 
@@ -109,6 +110,7 @@ Tested on a dedicated server with the built jar, rule off vs. rule on:
 | TNT next to budding amethyst | destroyed (vanilla) | survives (resistance 1200) |
 | Sand falling onto budding amethyst / trial spawner / vault / reinforced deepslate / end portal frame | rests on top | falls through to the ground |
 | Piston pushing budding amethyst / vault | cannot push | passes through; block and block-entity data are restored ~1 s after the piston retracts |
+| Rail on top of an end portal frame | pops off (frame is 13/16 high) | stays, even while a piston passes through the frame (`endPortalFrameGhost` only) |
 | Flowing lava next to water (sideways) | cobblestone | lava stays lava, water stays water |
 | Water above flowing lava | cobblestone | cobblestone (unchanged) |
 | Lava source next to water | obsidian | obsidian (unchanged) |
@@ -125,20 +127,20 @@ Tested on a dedicated server with the built jar, rule off vs. rule on:
 ## Building from source
 
 ```
-cd super-lazy-dog-1.1.0
+cd super-lazy-dog-1.1.1
 export JAVA_HOME=<JDK 21+>
 export PATH=<Gradle 9.8.2+>/bin:$JAVA_HOME/bin:$PATH
 gradle build --console=plain
 ```
 
-The jar is written to `build/libs/super-lazy-dog-1.1.0.jar` (the `-sources.jar` is not needed). `libs/` holds the Carpet jar used for compiling — it is Carpet's own file (under Carpet's license) and is only needed to build.
+The jar is written to `build/libs/super-lazy-dog-1.1.1.jar` (the `-sources.jar` is not needed). `libs/` holds the Carpet jar used for compiling — it is Carpet's own file (under Carpet's license) and is only needed to build.
 
 Porting to another Minecraft version: see [PORTING.md](PORTING.md) (Chinese). Version numbers live in `gradle.properties`, block references in `SldBlockCompat`, and the mixin targets are listed in the porting guide.
 
 ## Project layout
 
 ```
-super-lazy-dog-1.1.0/
+super-lazy-dog-1.1.1/
 ├── build.gradle / gradle.properties      version numbers, MC version, Carpet version
 ├── libs/fabric-carpet-1.21.11-1.4.194+v251223.jar   Carpet jar used for compiling
 ├── docs/cover.png                       mod icon / cover
@@ -150,7 +152,7 @@ super-lazy-dog-1.1.0/
     │   ├── SldSettings.java             the 9 rule switches (all default false)
     │   ├── compat/SldBlockCompat.java   the only place that names concrete blocks
     │   ├── ghost/GhostRestore.java      restores ghost blocks after a piston passes
-    │   └── mixins/                      8 mixins (see PORTING.md)
+    │   └── mixins/                      9 mixins (see PORTING.md)
     └── resources/
         ├── fabric.mod.json
         ├── super-lazy-dog.mixins.json
@@ -168,4 +170,5 @@ Which part of this mod comes from where:
 | Everything else: `waterloggedBlocksBlastable`, `obsidianBlastResistanceOne`, `ancientDebrisBlastResistanceOne`, `lavaWaterNoStone`, the `/carpet super-lazy-dog` command view, translations | original work for this mod | nobody08243 & AI |
 
 - The 5 ghost rules carry the reference author's GitHub name in their display name, e.g. `Ghost Budding Amethyst (liuyuexiaoyu1)`.
+- Rails staying on top of the ghost end portal frame (`BaseRailBlockMixin`) is an addition of this mod, not part of the reference rule.
 - Required dependency (not bundled in the jar): [Fabric Carpet](https://github.com/gnembon/fabric-carpet) by gnembon and contributors — rules are registered and toggled through Carpet. The copy under `libs/` is only used for compiling.

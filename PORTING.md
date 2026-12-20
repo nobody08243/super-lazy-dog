@@ -30,6 +30,7 @@
 | 同上 | 同上 | `isPushable(BlockState, Level, BlockPos, Direction, boolean, Direction)`（static） | 幽灵方块按 `allowDestroy` 放行 |
 | 同上 | 同上 | `triggerEvent(...)` 里对 `Level.removeBlock(BlockPos, boolean)` 的调用（`@Redirect`） | 收回活塞时别把幽灵方块删掉 |
 | `LevelMixin` | `Level` | `setBlock(BlockPos, BlockState, int, int)`（HEAD/RETURN） | 记录活塞移走的幽灵方块 |
+| `BaseRailBlockMixin` | `BaseRailBlock` | `canSurvive(BlockState, LevelReader, BlockPos)`（HEAD）和 `shouldBeRemoved(BlockPos, Level, RailShape)`（private static，HEAD） | `endPortalFrameGhost` 打开时，幽灵末地传送门框架按满格撑住铁轨：放置时（canSurvive）和旁边方块变化时（shouldBeRemoved）都不掉；框架被活塞顶掉等放回期间（`GhostRestore.isPending`）也不掉。注意原版铁轨的掉落判定在 `shouldBeRemoved` 里直接调 `canSupportRigidBlock`，只钩 `canSurvive` 不够 |
 | 同上 | 同上 | `tickBlockEntities()`（TAIL） | 倒计时放回 |
 
 > 1.21.11 的爆炸射线抗性入口在 `ExplosionDamageCalculator.getBlockExplosionResistance`（`ServerExplosion.calculateExplodedPositions` 调它，`EntityBasedExplosionDamageCalculator` / `SimpleExplosionDamageCalculator` 也会 `super` 到这里），所以 TNT、TNT 矿车、苦力怕、风弹等都走这一条。

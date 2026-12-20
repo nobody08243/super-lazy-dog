@@ -25,7 +25,7 @@ Minecraft **1.21.11** · Fabric · **Carpet 附属模组**
 ## 安装
 
 1. 装好对应 Minecraft 1.21.11 的 Fabric Loader 和 Fabric Carpet。
-2. 把 `super-lazy-dog-1.1.0.jar` 放进 `mods` 文件夹。
+2. 把 `super-lazy-dog-1.1.1.jar` 放进 `mods` 文件夹。
 3. 启动游戏 / 服务器，用 `/carpet` 命令开关规则（见[命令](#命令)）。
 
 所有规则都是服务端逻辑（单人游戏里由内置服务端执行）。模组没有任何渲染、HUD 和网络包，在服务器上玩时只需要装在服务端。
@@ -42,7 +42,7 @@ Minecraft **1.21.11** · Fabric · **Carpet 附属模组**
 | `trialSpawnerGhost` | 试炼刷怪笼幽灵化（liuyuexiaoyu1） | 试炼刷怪笼变成幽灵方块 |
 | `vaultGhost` | 宝库幽灵化（liuyuexiaoyu1） | 宝库变成幽灵方块（普通宝库和不祥宝库共用一个开关） |
 | `reinforcedDeepslateGhost` | 强化深板岩幽灵化（liuyuexiaoyu1） | 强化深板岩变成幽灵方块 |
-| `endPortalFrameGhost` | 末地传送门框架幽灵化（liuyuexiaoyu1） | 末地传送门框架变成幽灵方块 |
+| `endPortalFrameGhost` | 末地传送门框架幽灵化（liuyuexiaoyu1） | 末地传送门框架变成幽灵方块，上面可以放铁轨 |
 
 ### 幽灵方块的效果
 
@@ -53,6 +53,7 @@ Minecraft **1.21.11** · Fabric · **Carpet 附属模组**
 - **玩家挖不动**（挖掘速度 -1）。
 - **炸不掉**（爆炸抗性 1200，和黑曜石一样）。
 - **不导红石**。
+- **铁轨放在上面不会掉**（仅末地传送门框架）：原版框架只有 13/16 高，铁轨放上去会掉；打开 `endPortalFrameGhost` 后，普通 / 动力 / 探测 / 激活铁轨都能放在框架上不掉，活塞穿过框架、框架暂时消失的那一小会儿也不掉。
 
 5 种方块各有一个开关，互不影响。
 
@@ -106,6 +107,7 @@ Minecraft **1.21.11** · Fabric · **Carpet 附属模组**
 | TNT 炸紫水晶母岩 | 被炸毁（原版） | 存活（抗性 1200） |
 | 沙子落在紫水晶母岩 / 试炼刷怪笼 / 宝库 / 强化深板岩 / 末地传送门框架上 | 停在方块上方 | 穿过去落到地面 |
 | 活塞推紫水晶母岩 / 宝库 | 推不动 | 直接穿过，收回约 1 秒后方块和方块实体数据原样放回 |
+| 末地传送门框架上放铁轨 | 掉下来（框架只有 13/16 高） | 不掉，活塞穿过框架时也不掉（仅 `endPortalFrameGhost`） |
 | 流动岩浆**水平**贴着水 | 变成圆石 | 保持岩浆（不生成圆石），水也保持水 |
 | 水在流动岩浆**正上方** | 变成圆石 | 变成圆石（不变） |
 | 岩浆源贴着水 | 变成黑曜石 | 变成黑曜石（不变） |
@@ -122,20 +124,20 @@ Minecraft **1.21.11** · Fabric · **Carpet 附属模组**
 ## 从源码构建
 
 ```
-cd super-lazy-dog-1.1.0
+cd super-lazy-dog-1.1.1
 export JAVA_HOME=<JDK 21+>
 export PATH=<Gradle 9.8.2+>/bin:$JAVA_HOME/bin:$PATH
 gradle build --console=plain
 ```
 
-产物在 `build/libs/super-lazy-dog-1.1.0.jar`（`-sources.jar` 不用装）。`libs/` 里是编译用的 Carpet jar，属于 Carpet 自己的文件（遵循 Carpet 的协议），只在构建时需要。
+产物在 `build/libs/super-lazy-dog-1.1.1.jar`（`-sources.jar` 不用装）。`libs/` 里是编译用的 Carpet jar，属于 Carpet 自己的文件（遵循 Carpet 的协议），只在构建时需要。
 
 移植到其他 Minecraft 版本：看 [PORTING.md](PORTING.md)。版本号在 `gradle.properties`，方块引用在 `SldBlockCompat`，Mixin 注入点在移植文档里列了清单。
 
 ## 目录结构
 
 ```
-super-lazy-dog-1.1.0/
+super-lazy-dog-1.1.1/
 ├── build.gradle / gradle.properties      版本号、MC 版本、Carpet 版本都在这里
 ├── libs/fabric-carpet-1.21.11-1.4.194+v251223.jar   编译用 Carpet 本体
 ├── docs/cover.png                        模组封面 / 图标
@@ -147,7 +149,7 @@ super-lazy-dog-1.1.0/
     │   ├── SldSettings.java              9 条规则的开关（默认全 false）
     │   ├── compat/SldBlockCompat.java    唯一直接点名具体方块的地方
     │   ├── ghost/GhostRestore.java       活塞穿过幽灵方块后的「原样放回」
-    │   └── mixins/                       8 个 Mixin（见 PORTING.md）
+    │   └── mixins/                       9 个 Mixin（见 PORTING.md）
     └── resources/
         ├── fabric.mod.json
         ├── super-lazy-dog.mixins.json
@@ -165,4 +167,5 @@ super-lazy-dog-1.1.0/
 | 其余全部内容：`waterloggedBlocksBlastable`、`obsidianBlastResistanceOne`、`ancientDebrisBlastResistanceOne`、`lavaWaterNoStone`、`/carpet super-lazy-dog` 命令视图、中英文翻译 | 本模组原创 | nobody08243 & AI |
 
 - 5 个幽灵规则的显示名里带上了参考作者的 GitHub 名字，例如「紫水晶母岩幽灵化（liuyuexiaoyu1）」。
+- 幽灵末地传送门框架上铁轨不掉（`BaseRailBlockMixin`）是本模组自己加的，参考模组里没有这条。
 - 必需的前置模组（没有打进本模组的 jar）：[Fabric Carpet](https://github.com/gnembon/fabric-carpet)（作者 gnembon 及贡献者）——规则靠 Carpet 注册和切换；`libs/` 里的那份只在编译时用。
