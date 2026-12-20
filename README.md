@@ -41,7 +41,7 @@ Every build has the same 9 rules — pick the file that matches your Minecraft v
 | **1.21** | >=1.4.147 | 21 | [`super-lazy-dog-1.1.1-mc1.21.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21/super-lazy-dog-1.1.1-mc1.21.jar) | ✅ |
 
 - ✅ = smoke-tested on a dedicated server for that version (waterlogged block blasted, obsidian resistance = 1, ghost budding amethyst, rail on ghost end portal frame, sideways lava); ⚙ = compiled and jar-checked only.
-- All files: [Releases](../../releases). How the versions are built: [Multi-version builds](#multi-version-builds).
+- All 19 files are also attached to their own release: [Releases](../../releases) (GitHub shows 10 per page, so the older 1.21.x releases sit on page 2 — use this table or the “All versions” table at the bottom of any release to jump straight to a file). How the versions are built: [Multi-version builds](#multi-version-builds).
 
 ## Requirements
 

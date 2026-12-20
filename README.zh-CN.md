@@ -41,7 +41,7 @@ Minecraft **1.21.11** · Fabric · **Carpet 附属模组**
 | **1.21** | >=1.4.147 | 21 | [`super-lazy-dog-1.1.1-mc1.21.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21/super-lazy-dog-1.1.1-mc1.21.jar) | ✅ |
 
 - ✅ = 该版本在服务端实测通过（含水方块被炸掉、黑曜石抗性 = 1、幽灵紫水晶母岩、幽灵末地传送门框架上铁轨不掉、岩浆水平遇水）；⚙ = 仅编译 + jar 内容检查。
-- 全部文件见 [Releases](../../releases)；各版本怎么构建见[多版本构建](#多版本构建)。
+- 全部 19 个文件也都挂在各自的 release 上：见 [Releases](../../releases)（GitHub 每页只显示 10 条，较早的 1.21.x 在第二页；直接看上面的表，或任意 release 末尾的“所有版本 / All versions”表即可直达）。各版本怎么构建见[多版本构建](#多版本构建)。
 
 ## 依赖
 
