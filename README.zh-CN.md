@@ -1,5 +1,7 @@
 # Super Lazy Dog
 
+![Build](https://github.com/nobody08243/super-lazy-dog/actions/workflows/build.yml/badge.svg)
+
 [English](README.md) | **简体中文**
 
 ![cover](docs/cover.png)
@@ -122,6 +124,8 @@ Minecraft **1.21.11** · Fabric · **Carpet 附属模组**
 - 该开关打开时，岩浆格不会被侧面或上方流来的水替换掉（两处兜底；原版是靠先凝固成圆石挡住这一步的），岩浆和水照常流进空气。
 
 ## 从源码构建
+
+每次推送都会在 GitHub Actions 上构建（Ubuntu、JDK 25、Gradle 9.8.2），工作流见 [`.github/workflows/build.yml`](.github/workflows/build.yml)；构建完会跑 `scripts/check_jar.py` 检查产物（fabric.mod.json 字段、9 个 Mixin 类、中英文 lang 两套前缀的键一致、LICENSE 和图标是否打进包里）。
 
 ```
 cd super-lazy-dog-1.1.1

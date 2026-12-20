@@ -1,5 +1,7 @@
 # Super Lazy Dog
 
+![Build](https://github.com/nobody08243/super-lazy-dog/actions/workflows/build.yml/badge.svg)
+
 **English** | [简体中文](README.zh-CN.md)
 
 ![cover](docs/cover.png)
@@ -125,6 +127,8 @@ Tested on a dedicated server with the built jar, rule off vs. rule on:
 - With the rule on, a lava cell is not replaced by water flowing in from the side or from above (two guards that vanilla would otherwise get for free from the cobblestone step); lava and water still flow into air normally.
 
 ## Building from source
+
+Every push is built on GitHub Actions (Ubuntu, JDK 25, Gradle 9.8.2) by [`.github/workflows/build.yml`](.github/workflows/build.yml); the workflow runs the build and then `scripts/check_jar.py`, which checks the produced jar (fabric.mod.json fields, all 9 mixin classes, zh_cn/en_us key parity for both rule prefixes, LICENSE and icon packed).
 
 ```
 cd super-lazy-dog-1.1.1
