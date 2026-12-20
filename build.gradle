@@ -16,29 +16,38 @@ repositories {
 
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	mappings loom.officialMojangMappings()
-	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-	// Carpet 本体：只在编译期和开发环境需要，运行期由玩家自己装的 Carpet 提供
-	modImplementation files("libs/fabric-carpet-${project.minecraft_version}-${project.carpet_version}.jar")
+	if (project.mc_unobfuscated == 'true') {
+		// 26.x 起 MC 不再混淆：不需要 mappings，Loom 也不做 remap
+		implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+		implementation files("libs/fabric-carpet-${project.minecraft_version}-${project.carpet_version}.jar")
+	} else {
+		mappings loom.officialMojangMappings()
+		modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+		modImplementation files("libs/fabric-carpet-${project.minecraft_version}-${project.carpet_version}.jar")
+	}
 }
 
 processResources {
 	def version = project.version
 	inputs.property "version", version
 	filesMatching("fabric.mod.json") {
-		expand "version": version
+		expand "version": version,
+			"minecraft_depends": project.minecraft_depends,
+			"carpet_depends": project.carpet_depends,
+			"java_version": project.java_version,
+			"loader_depends": project.loader_depends
 	}
 }
 
 tasks.withType(JavaCompile).configureEach {
-	it.options.release = 21
+	it.options.release = project.java_version as Integer
 	it.options.encoding = "UTF-8"
 }
 
 java {
 	withSourcesJar()
-	sourceCompatibility = JavaVersion.VERSION_21
-	targetCompatibility = JavaVersion.VERSION_21
+	sourceCompatibility = JavaVersion.toVersion(project.java_version)
+	targetCompatibility = JavaVersion.toVersion(project.java_version)
 }
 
 jar {

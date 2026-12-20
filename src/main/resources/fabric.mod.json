@@ -20,9 +20,9 @@
     "super-lazy-dog.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.18.2",
-    "minecraft": "~1.21.11",
-    "java": ">=21",
-    "carpet": ">=1.4.194"
+    "fabricloader": "${loader_depends}",
+    "minecraft": "${minecraft_depends}",
+    "java": ">=${java_version}",
+    "carpet": "${carpet_depends}"
   }
 }
