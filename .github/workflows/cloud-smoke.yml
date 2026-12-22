@@ -1,0 +1,46 @@
+name: cloud-smoke
+
+# Headless dedicated-server smoke test: builds the mod for each Minecraft version,
+# boots a real Fabric server with it + the matching Fabric Carpet jar and drives the
+# rules through RCON (see scripts/cloud_smoke.py and scripts/versions.json).
+on:
+  workflow_dispatch:
+    inputs:
+      versions:
+        description: 'JSON array of Minecraft versions to test (must exist in scripts/versions.json)'
+        required: false
+        default: '["1.21", "1.21.4", "1.21.8", "1.21.11", "26.1", "26.2", "26.4", "26.4.1"]'
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        version: ${{ fromJSON(inputs.versions) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Headless server smoke test
+        run: |
+          python3 scripts/cloud_smoke.py "${{ matrix.version }}" --work "${{ runner.temp }}/sld-${{ matrix.version }}" --gradle gradle
+
+      - name: Upload server log on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: smoke-log-${{ matrix.version }}
+          path: ${{ runner.temp }}/sld-${{ matrix.version }}/server/server.log
+          if-no-files-found: ignore
