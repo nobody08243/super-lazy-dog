@@ -16,7 +16,9 @@ A small Carpet add-on that packs 9 independent rules for the "annoying" blocks: 
 
 ## Download
 
-Every build has the same 9 rules — pick the file that matches your Minecraft version (newest first). Clicking the file name downloads it directly.
+Every build has the same set of rules — pick the file that matches your Minecraft version (newest first). Clicking the file name downloads it directly.
+
+1.20.x has no trial spawner / vault blocks, so the 1.20.x builds ship 7 rules (`trialSpawnerGhost` and `vaultGhost` are absent); 1.21+ ships 9.
 
 | Minecraft | Fabric Carpet | Java | Download | Runtime test |
 | --- | --- | --- | --- | --- |
@@ -39,9 +41,13 @@ Every build has the same 9 rules — pick the file that matches your Minecraft v
 | **1.21.2** | >=1.4.158 | 21 | [`super-lazy-dog-1.1.1-mc1.21.2.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21.2/super-lazy-dog-1.1.1-mc1.21.2.jar) | ⚙ |
 | **1.21.1** | >=1.4.147 | 21 | [`super-lazy-dog-1.1.1-mc1.21.1.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21.1/super-lazy-dog-1.1.1-mc1.21.1.jar) | ⚙ |
 | **1.21** | >=1.4.147 | 21 | [`super-lazy-dog-1.1.1-mc1.21.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21/super-lazy-dog-1.1.1-mc1.21.jar) | ✅ |
-
-- ✅ = smoke-tested on a dedicated server for that version (waterlogged block blasted, obsidian resistance = 1, ghost budding amethyst, rail on ghost end portal frame, sideways lava); ⚙ = compiled and jar-checked only.
-- All 19 files are also attached to their own release: [Releases](../../releases) (GitHub shows 10 per page, so the older 1.21.x releases sit on page 2 — use this table or the “All versions” table at the bottom of any release to jump straight to a file). How the versions are built: [Multi-version builds](#multi-version-builds).
+| **1.20.6** | >=1.4.141 | 21 | [`super-lazy-dog-1.1.1-mc1.20.6.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.20.6/super-lazy-dog-1.1.1-mc1.20.6.jar) | ✅ |
+| **1.20.5** | >=1.4.141 | 21 | [`super-lazy-dog-1.1.1-mc1.20.5.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.20.5/super-lazy-dog-1.1.1-mc1.20.5.jar) | ⚙ |
+| **1.20.4** | >=1.4.128 | 17 | [`super-lazy-dog-1.1.1-mc1.20.4.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.20.4/super-lazy-dog-1.1.1-mc1.20.4.jar) | ⚙ |
+| **1.20.3** | >=1.4.128 | 17 | [`super-lazy-dog-1.1.1-mc1.20.3.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.20.3/super-lazy-dog-1.1.1-mc1.20.3.jar) | ⚙ |
+| **1.20.2** | >=1.4.119 | 17 | [`super-lazy-dog-1.1.1-mc1.20.2.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.20.2/super-lazy-dog-1.1.1-mc1.20.2.jar) | ✅ |
+| **1.20.1** | >=1.4.112 | 17 | [`super-lazy-dog-1.1.1-mc1.20.1.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.20.1/super-lazy-dog-1.1.1-mc1.20.1.jar) | ✅ |
+| **1.20** | >=1.4.112 | 17 | [`super-lazy-dog-1.1.1-mc1.20.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.20/super-lazy-dog-1.1.1-mc1.20.jar) | ⚙ |
 
 ## Requirements
 
@@ -172,6 +178,7 @@ The jar is written to `build/libs/super-lazy-dog-1.1.1.jar` (the `-sources.jar` 
 
 The same source builds for Minecraft 1.21 … 26.4.1. Everything that differs per version lives in `gradle.properties`: `minecraft_version`, `carpet_version` (the jar in `libs/`, from the [Carpet maven](https://masa.dy.fi/maven/carpet/fabric-carpet/)), `minecraft_depends` / `carpet_depends`, `java_version`, and `mc_unobfuscated`.
 
+- **1.20.x**: Loom plugin `fabric-loom-remap` + Mojang mappings, `java_version=17` (1.20–1.20.4) or `21` (1.20.5/1.20.6). Copy `src-mc120/` over `src/main/` (1.20–1.20.4) or `src-mc1205/` (1.20.5+): Minecraft 1.20.x has no trial spawner / vault blocks, so `SldSettings` / `SldBlockCompat` drop those two rules (7 rules instead of 9), 1.20–1.20.4 also uses the older `BlockEntity.saveWithFullMetadata()` / `loadStatic(pos, state, nbt)` API and `JAVA_17` in the mixin config (1.20.5+ keeps `JAVA_21`).
 - **1.21.x**: Loom plugin `fabric-loom-remap`, Mojang mappings, `java_version=21`.
 - **26.1 / 26.2**: `mc_unobfuscated=true` (Minecraft 26.x is shipped unobfuscated — no mappings) with Loom plugin `fabric-loom`, `java_version=25`, but still the 1.21.x API (old fluid / push-reaction signatures).
 - **26.3+**: same unobfuscated setup, plus copy `src-mc26/` over `src/main/` — those three mixins follow the 26.3 API (`PushReaction.POPPED`, `FluidState`-based `canPassThrough` / `canBeReplacedWith`, no `Fluid.isSame`).

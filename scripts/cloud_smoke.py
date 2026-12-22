@@ -193,6 +193,18 @@ def build_jar(entry, work, gradle):
                     dst = os.path.join(proj, "src", "main", rel)
                     os.makedirs(os.path.dirname(dst), exist_ok=True)
                     shutil.copy2(src, dst)
+    elif kind == "120":
+        set_prop(props, "mc_unobfuscated", "false")
+        set_prop(props, "java_version", "21" if mc in ("1.20.5", "1.20.6") else "17")
+        set_prop(props, "loader_depends", ">=0.15.0")
+        overlay = "src-mc1205" if mc in ("1.20.5", "1.20.6") else "src-mc120"
+        for root, _, files in os.walk(os.path.join(proj, overlay)):
+            for f in files:
+                src = os.path.join(root, f)
+                rel = os.path.relpath(src, os.path.join(proj, overlay))
+                dst = os.path.join(proj, "src", "main", rel)
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                shutil.copy2(src, dst)
     else:
         set_prop(props, "mc_unobfuscated", "false")
         set_prop(props, "java_version", "21")
@@ -258,7 +270,12 @@ BLOCKS = ["air", "oak_slab", "obsidian", "crying_obsidian", "ancient_debris", "b
           "vault", "reinforced_deepslate", "end_portal_frame", "lava", "water", "cobblestone", "stone", "basalt", "rail"]
 
 
-def run_checks(rc):
+RULES_120 = ["waterloggedBlocksBlastable", "obsidianBlastResistanceOne", "ancientDebrisBlastResistanceOne",
+             "lavaWaterNoStone", "buddingAmethystGhost", "reinforcedDeepslateGhost", "endPortalFrameGhost"]
+RULES_FULL = RULES_120 + ["trialSpawnerGhost", "vaultGhost"]
+
+
+def run_checks(rc, mc):
     results = []
 
     def blk(x, y, z):
@@ -282,8 +299,9 @@ def run_checks(rc):
     rc.cmd("forceload add 0 0 16 16")
     rc.cmd("gamerule doMobSpawning false")
     listed = rc.cmd("carpet super-lazy-dog list")
-    check("9 rules listed", listed.count("(super-lazy") >= 0 and "waterloggedBlocksBlastable" in listed
-          and "endPortalFrameGhost" in listed and "vaultGhost" in listed and "ancientDebrisBlastResistanceOne" in listed)
+    expected = RULES_120 if mc.startswith("1.20") else RULES_FULL
+    found = set(re.findall(r"\(([A-Za-z]+)\)", listed))
+    check(f"{len(expected)} rules listed", found == set(expected))
     check("version", "1.1." in rc.cmd("carpet super-lazy-dog"))
     check("/carpet list contains our rules", "waterloggedBlocksBlastable" in rc.cmd("carpet list"))
 
@@ -381,7 +399,7 @@ def main():
             return 1
         rc = Rcon("127.0.0.1", args.rcon_port, RCON_PASSWORD)
         try:
-            results = run_checks(rc)
+            results = run_checks(rc, args.mc)
             try:
                 rc.cmd("stop")
             except Exception:  # noqa: BLE001

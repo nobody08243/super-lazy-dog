@@ -16,7 +16,9 @@ Minecraft **1.21.11** · Fabric · **Carpet 附属模组**
 
 ## 下载
 
-每个版本的规则完全一样，按你的 Minecraft 版本选对应文件即可（新版本在上）。点文件名直接下载。
+每个版本的规则基本一样，按你的 Minecraft 版本选对应文件即可（新版本在上）。点文件名直接下载。
+
+1.20.x 没有试炼刷怪笼和宝库方块，所以 1.20.x 的构建只有 7 条规则（`trialSpawnerGhost`、`vaultGhost` 不出现）；1.21+ 是 9 条。
 
 | Minecraft | Fabric Carpet | Java | 下载 | 实机测试 |
 | --- | --- | --- | --- | --- |
@@ -39,9 +41,13 @@ Minecraft **1.21.11** · Fabric · **Carpet 附属模组**
 | **1.21.2** | >=1.4.158 | 21 | [`super-lazy-dog-1.1.1-mc1.21.2.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21.2/super-lazy-dog-1.1.1-mc1.21.2.jar) | ⚙ |
 | **1.21.1** | >=1.4.147 | 21 | [`super-lazy-dog-1.1.1-mc1.21.1.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21.1/super-lazy-dog-1.1.1-mc1.21.1.jar) | ⚙ |
 | **1.21** | >=1.4.147 | 21 | [`super-lazy-dog-1.1.1-mc1.21.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21/super-lazy-dog-1.1.1-mc1.21.jar) | ✅ |
-
-- ✅ = 该版本在服务端实测通过（含水方块被炸掉、黑曜石抗性 = 1、幽灵紫水晶母岩、幽灵末地传送门框架上铁轨不掉、岩浆水平遇水）；⚙ = 仅编译 + jar 内容检查。
-- 全部 19 个文件也都挂在各自的 release 上：见 [Releases](../../releases)（GitHub 每页只显示 10 条，较早的 1.21.x 在第二页；直接看上面的表，或任意 release 末尾的“所有版本 / All versions”表即可直达）。各版本怎么构建见[多版本构建](#多版本构建)。
+| **1.20.6** | >=1.4.141 | 21 | [`super-lazy-dog-1.1.1-mc1.20.6.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.20.6/super-lazy-dog-1.1.1-mc1.20.6.jar) | ✅ |
+| **1.20.5** | >=1.4.141 | 21 | [`super-lazy-dog-1.1.1-mc1.20.5.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.20.5/super-lazy-dog-1.1.1-mc1.20.5.jar) | ⚙ |
+| **1.20.4** | >=1.4.128 | 17 | [`super-lazy-dog-1.1.1-mc1.20.4.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.20.4/super-lazy-dog-1.1.1-mc1.20.4.jar) | ⚙ |
+| **1.20.3** | >=1.4.128 | 17 | [`super-lazy-dog-1.1.1-mc1.20.3.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.20.3/super-lazy-dog-1.1.1-mc1.20.3.jar) | ⚙ |
+| **1.20.2** | >=1.4.119 | 17 | [`super-lazy-dog-1.1.1-mc1.20.2.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.20.2/super-lazy-dog-1.1.1-mc1.20.2.jar) | ✅ |
+| **1.20.1** | >=1.4.112 | 17 | [`super-lazy-dog-1.1.1-mc1.20.1.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.20.1/super-lazy-dog-1.1.1-mc1.20.1.jar) | ✅ |
+| **1.20** | >=1.4.112 | 17 | [`super-lazy-dog-1.1.1-mc1.20.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.20/super-lazy-dog-1.1.1-mc1.20.jar) | ⚙ |
 
 ## 依赖
 
@@ -169,6 +175,7 @@ gradle build --console=plain
 
 同一份源码可构建 Minecraft 1.21 … 26.4.1。各版本差异全在 `gradle.properties`：`minecraft_version`、`carpet_version`（`libs/` 里的 jar，来自 [Carpet maven](https://masa.dy.fi/maven/carpet/fabric-carpet/)）、`minecraft_depends` / `carpet_depends`、`java_version`、`mc_unobfuscated`。
 
+- **1.20.x**：Loom 插件 `fabric-loom-remap` + Mojang mappings，`java_version=17`（1.20–1.20.4）或 `21`（1.20.5/1.20.6）。把 `src-mc120/` 覆盖到 `src/main/`（1.20–1.20.4）或 `src-mc1205/`（1.20.5+）：1.20.x 没有试炼刷怪笼和宝库方块，`SldSettings` / `SldBlockCompat` 去掉那两条规则（7 条而不是 9 条），1.20–1.20.4 还要用旧的 `BlockEntity.saveWithFullMetadata()` / `loadStatic(pos, state, nbt)` 签名，mixin 配置用 `JAVA_17`（1.20.5+ 仍是 `JAVA_21`）。
 - **1.21.x**：Loom 插件 `fabric-loom-remap`，Mojang mappings，`java_version=21`。
 - **26.1 / 26.2**：`mc_unobfuscated=true`（26.x 的 MC 不混淆，不需要 mappings）+ Loom 插件 `fabric-loom`，`java_version=25`，但 API 还是 1.21.x 那套（旧的流体 / 活塞反应签名）。
 - **26.3 及以上**：同样的不混淆构建，再把 `src-mc26/` 覆盖到 `src/main/` —— 这 3 个 mixin 跟随 26.3 的 API（`PushReaction.POPPED`、`FluidState` 版 `canPassThrough` / `canBeReplacedWith`、没有 `Fluid.isSame`）。
