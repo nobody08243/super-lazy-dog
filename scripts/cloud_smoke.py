@@ -153,8 +153,8 @@ def build_jar(entry, work, gradle):
     proj = os.path.join(work, "proj")
     shutil.rmtree(proj, ignore_errors=True)
     os.makedirs(os.path.join(proj, "libs"))
-    for name in ("src", "src-mc26", "build.gradle", "settings.gradle", "gradle.properties", "gradle", "gradlew",
-                 "gradlew.bat", "LICENSE", "scripts"):
+    for name in ("src", "src-mc26", "src-mc120", "src-mc1205", "build.gradle", "settings.gradle", "gradle.properties",
+                 "gradle", "gradlew", "gradlew.bat", "LICENSE", "scripts"):
         src = os.path.join(REPO, name)
         if os.path.isdir(src):
             shutil.copytree(src, os.path.join(proj, name))
@@ -186,6 +186,8 @@ def build_jar(entry, work, gradle):
                                                         "id 'net.fabricmc.fabric-loom' version")
         open(bg, "w", encoding="utf-8").write(txt)
         if kind == "26new":
+            if not os.path.isdir(os.path.join(proj, "src-mc26")):
+                raise RuntimeError("overlay directory missing: src-mc26")
             for root, _, files in os.walk(os.path.join(proj, "src-mc26")):
                 for f in files:
                     src = os.path.join(root, f)
@@ -198,6 +200,8 @@ def build_jar(entry, work, gradle):
         set_prop(props, "java_version", "21" if mc in ("1.20.5", "1.20.6") else "17")
         set_prop(props, "loader_depends", ">=0.15.0")
         overlay = "src-mc1205" if mc in ("1.20.5", "1.20.6") else "src-mc120"
+        if not os.path.isdir(os.path.join(proj, overlay)):
+            raise RuntimeError(f"overlay directory missing: {overlay}")
         for root, _, files in os.walk(os.path.join(proj, overlay)):
             for f in files:
                 src = os.path.join(root, f)
