@@ -10,9 +10,9 @@ Minecraft **1.21.11** · Fabric · **Carpet 附属模组**
 
 作者：**nobody08243 & AI** · 协议：MIT
 
-一个 Carpet 附属小模组，把 9 个互不影响的开关收在一起：让含水方块能被炸掉、让黑曜石和远古残骸能被 TNT 炸掉、让流动岩浆水平碰水不再生成圆石，或者把 5 种「拆不掉」的方块变成幽灵方块。所有规则**默认全关**，效果全部在运行时按开关判断，关掉后和原版一模一样。
+一个 Carpet 附属小模组，把 10 个互不影响的开关收在一起：让含水方块能被炸掉、让黑曜石和远古残骸能被 TNT 炸掉、让流动岩浆水平碰水不再生成圆石，或者把 6 种「拆不掉」的方块变成幽灵方块。所有规则**默认全关**，效果全部在运行时按开关判断，关掉后和原版一模一样。
 
-> **哪些内容改自别人：** 5 个幽灵方块规则（`buddingAmethystGhost`、`trialSpawnerGhost`、`vaultGhost`、`reinforcedDeepslateGhost`、`endPortalFrameGhost`）以及「活塞穿过后把方块原样放回」的机制，改自 GitHub 作者 **liuyuexiaoyu1** 的 [Carpet-Igny-Addition](https://github.com/liuyuexiaoyu1/Carpet-Igny-Addition) 里的 `transparentNightmarishBlock` 规则，这几条规则的显示名里也带上了作者名字。其余内容（爆炸规则、岩浆与水规则、命令、翻译）都是本模组原创。完整对照见文末「内容来源 / 致谢」。
+> **哪些内容改自别人：** 6 个幽灵方块规则（`buddingAmethystGhost`、`trialSpawnerGhost`、`vaultGhost`、`reinforcedDeepslateGhost`、`endPortalFrameGhost`、`endPortalGhost`）以及「活塞穿过后把方块原样放回」的机制，改自 GitHub 作者 **liuyuexiaoyu1** 的 [Carpet-Igny-Addition](https://github.com/liuyuexiaoyu1/Carpet-Igny-Addition) 里的 `transparentNightmarishBlock` 规则，这几条规则的显示名里也带上了作者名字。其余内容（爆炸规则、岩浆与水规则、命令、翻译）都是本模组原创。完整对照见文末「内容来源 / 致谢」。
 
 ## 下载
 
@@ -22,32 +22,32 @@ Minecraft **1.21.11** · Fabric · **Carpet 附属模组**
 
 | Minecraft | Fabric Carpet | Java | 下载 | 实机测试 |
 | --- | --- | --- | --- | --- |
-| **26.4.1** | >=26.4 | 25 | [`super-lazy-dog-1.1.1-mc26.4.1.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc26.4.1/super-lazy-dog-1.1.1-mc26.4.1.jar) | ✅ |
-| **26.4** | >=26.4 | 25 | [`super-lazy-dog-1.1.1-mc26.4.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc26.4/super-lazy-dog-1.1.1-mc26.4.jar) | ✅ |
-| **26.3** | >=26.3 | 25 | [`super-lazy-dog-1.1.1-mc26.3.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc26.3/super-lazy-dog-1.1.1-mc26.3.jar) | ⚙ |
-| **26.2** | >=26.2 | 25 | [`super-lazy-dog-1.1.1-mc26.2.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc26.2/super-lazy-dog-1.1.1-mc26.2.jar) | ✅ |
-| **26.1.2** | >=26.1 | 25 | [`super-lazy-dog-1.1.1-mc26.1.2.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc26.1.2/super-lazy-dog-1.1.1-mc26.1.2.jar) | ⚙ |
-| **26.1.1** | >=26.1 | 25 | [`super-lazy-dog-1.1.1-mc26.1.1.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc26.1.1/super-lazy-dog-1.1.1-mc26.1.1.jar) | ⚙ |
-| **26.1** | >=26.1 | 25 | [`super-lazy-dog-1.1.1-mc26.1.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc26.1/super-lazy-dog-1.1.1-mc26.1.jar) | ✅ |
-| **1.21.11** | >=1.4.194 | 21 | [`super-lazy-dog-1.1.1-mc1.21.11.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21.11/super-lazy-dog-1.1.1-mc1.21.11.jar) | ✅ |
-| **1.21.10** | >=1.4.188 | 21 | [`super-lazy-dog-1.1.1-mc1.21.10.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21.10/super-lazy-dog-1.1.1-mc1.21.10.jar) | ⚙ |
-| **1.21.9** | >=1.4.185 | 21 | [`super-lazy-dog-1.1.1-mc1.21.9.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21.9/super-lazy-dog-1.1.1-mc1.21.9.jar) | ⚙ |
-| **1.21.8** | >=1.4.177 | 21 | [`super-lazy-dog-1.1.1-mc1.21.8.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21.8/super-lazy-dog-1.1.1-mc1.21.8.jar) | ✅ |
-| **1.21.7** | >=1.4.177 | 21 | [`super-lazy-dog-1.1.1-mc1.21.7.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21.7/super-lazy-dog-1.1.1-mc1.21.7.jar) | ⚙ |
-| **1.21.6** | >=1.4.176 | 21 | [`super-lazy-dog-1.1.1-mc1.21.6.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21.6/super-lazy-dog-1.1.1-mc1.21.6.jar) | ⚙ |
-| **1.21.5** | >=1.4.169 | 21 | [`super-lazy-dog-1.1.1-mc1.21.5.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21.5/super-lazy-dog-1.1.1-mc1.21.5.jar) | ⚙ |
-| **1.21.4** | >=1.4.161 | 21 | [`super-lazy-dog-1.1.1-mc1.21.4.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21.4/super-lazy-dog-1.1.1-mc1.21.4.jar) | ✅ |
-| **1.21.3** | >=1.4.158 | 21 | [`super-lazy-dog-1.1.1-mc1.21.3.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21.3/super-lazy-dog-1.1.1-mc1.21.3.jar) | ⚙ |
-| **1.21.2** | >=1.4.158 | 21 | [`super-lazy-dog-1.1.1-mc1.21.2.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21.2/super-lazy-dog-1.1.1-mc1.21.2.jar) | ⚙ |
-| **1.21.1** | >=1.4.147 | 21 | [`super-lazy-dog-1.1.1-mc1.21.1.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21.1/super-lazy-dog-1.1.1-mc1.21.1.jar) | ⚙ |
-| **1.21** | >=1.4.147 | 21 | [`super-lazy-dog-1.1.1-mc1.21.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.21/super-lazy-dog-1.1.1-mc1.21.jar) | ✅ |
-| **1.20.6** | >=1.4.141 | 21 | [`super-lazy-dog-1.1.1-mc1.20.6.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.20.6/super-lazy-dog-1.1.1-mc1.20.6.jar) | ✅ |
-| **1.20.5** | >=1.4.141 | 21 | [`super-lazy-dog-1.1.1-mc1.20.5.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.20.5/super-lazy-dog-1.1.1-mc1.20.5.jar) | ⚙ |
-| **1.20.4** | >=1.4.128 | 17 | [`super-lazy-dog-1.1.1-mc1.20.4.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.20.4/super-lazy-dog-1.1.1-mc1.20.4.jar) | ⚙ |
-| **1.20.3** | >=1.4.128 | 17 | [`super-lazy-dog-1.1.1-mc1.20.3.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.20.3/super-lazy-dog-1.1.1-mc1.20.3.jar) | ⚙ |
-| **1.20.2** | >=1.4.119 | 17 | [`super-lazy-dog-1.1.1-mc1.20.2.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.20.2/super-lazy-dog-1.1.1-mc1.20.2.jar) | ✅ |
-| **1.20.1** | >=1.4.112 | 17 | [`super-lazy-dog-1.1.1-mc1.20.1.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.20.1/super-lazy-dog-1.1.1-mc1.20.1.jar) | ✅ |
-| **1.20** | >=1.4.112 | 17 | [`super-lazy-dog-1.1.1-mc1.20.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.1-mc1.20/super-lazy-dog-1.1.1-mc1.20.jar) | ⚙ |
+| **26.4.1** | >=26.4 | 25 | [`super-lazy-dog-1.1.2-mc26.4.1.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.2-mc26.4.1/super-lazy-dog-1.1.2-mc26.4.1.jar) | ✅ |
+| **26.4** | >=26.4 | 25 | [`super-lazy-dog-1.1.2-mc26.4.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.2-mc26.4/super-lazy-dog-1.1.2-mc26.4.jar) | ⚙ |
+| **26.3** | >=26.3 | 25 | [`super-lazy-dog-1.1.2-mc26.3.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.2-mc26.3/super-lazy-dog-1.1.2-mc26.3.jar) | ⚙ |
+| **26.2** | >=26.2 | 25 | [`super-lazy-dog-1.1.2-mc26.2.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.2-mc26.2/super-lazy-dog-1.1.2-mc26.2.jar) | ⚙ |
+| **26.1.2** | >=26.1 | 25 | [`super-lazy-dog-1.1.2-mc26.1.2.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.2-mc26.1.2/super-lazy-dog-1.1.2-mc26.1.2.jar) | ⚙ |
+| **26.1.1** | >=26.1 | 25 | [`super-lazy-dog-1.1.2-mc26.1.1.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.2-mc26.1.1/super-lazy-dog-1.1.2-mc26.1.1.jar) | ⚙ |
+| **26.1** | >=26.1 | 25 | [`super-lazy-dog-1.1.2-mc26.1.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.2-mc26.1/super-lazy-dog-1.1.2-mc26.1.jar) | ✅ |
+| **1.21.11** | >=1.4.194 | 21 | [`super-lazy-dog-1.1.2-mc1.21.11.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.2-mc1.21.11/super-lazy-dog-1.1.2-mc1.21.11.jar) | ✅ |
+| **1.21.10** | >=1.4.188 | 21 | [`super-lazy-dog-1.1.2-mc1.21.10.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.2-mc1.21.10/super-lazy-dog-1.1.2-mc1.21.10.jar) | ⚙ |
+| **1.21.9** | >=1.4.185 | 21 | [`super-lazy-dog-1.1.2-mc1.21.9.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.2-mc1.21.9/super-lazy-dog-1.1.2-mc1.21.9.jar) | ⚙ |
+| **1.21.8** | >=1.4.177 | 21 | [`super-lazy-dog-1.1.2-mc1.21.8.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.2-mc1.21.8/super-lazy-dog-1.1.2-mc1.21.8.jar) | ✅ |
+| **1.21.7** | >=1.4.177 | 21 | [`super-lazy-dog-1.1.2-mc1.21.7.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.2-mc1.21.7/super-lazy-dog-1.1.2-mc1.21.7.jar) | ⚙ |
+| **1.21.6** | >=1.4.176 | 21 | [`super-lazy-dog-1.1.2-mc1.21.6.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.2-mc1.21.6/super-lazy-dog-1.1.2-mc1.21.6.jar) | ⚙ |
+| **1.21.5** | >=1.4.169 | 21 | [`super-lazy-dog-1.1.2-mc1.21.5.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.2-mc1.21.5/super-lazy-dog-1.1.2-mc1.21.5.jar) | ⚙ |
+| **1.21.4** | >=1.4.161 | 21 | [`super-lazy-dog-1.1.2-mc1.21.4.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.2-mc1.21.4/super-lazy-dog-1.1.2-mc1.21.4.jar) | ✅ |
+| **1.21.3** | >=1.4.158 | 21 | [`super-lazy-dog-1.1.2-mc1.21.3.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.2-mc1.21.3/super-lazy-dog-1.1.2-mc1.21.3.jar) | ⚙ |
+| **1.21.2** | >=1.4.158 | 21 | [`super-lazy-dog-1.1.2-mc1.21.2.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.2-mc1.21.2/super-lazy-dog-1.1.2-mc1.21.2.jar) | ⚙ |
+| **1.21.1** | >=1.4.147 | 21 | [`super-lazy-dog-1.1.2-mc1.21.1.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.2-mc1.21.1/super-lazy-dog-1.1.2-mc1.21.1.jar) | ⚙ |
+| **1.21** | >=1.4.147 | 21 | [`super-lazy-dog-1.1.2-mc1.21.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.2-mc1.21/super-lazy-dog-1.1.2-mc1.21.jar) | ⚙ |
+| **1.20.6** | >=1.4.141 | 21 | [`super-lazy-dog-1.1.2-mc1.20.6.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.2-mc1.20.6/super-lazy-dog-1.1.2-mc1.20.6.jar) | ⚙ |
+| **1.20.5** | >=1.4.141 | 21 | [`super-lazy-dog-1.1.2-mc1.20.5.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.2-mc1.20.5/super-lazy-dog-1.1.2-mc1.20.5.jar) | ⚙ |
+| **1.20.4** | >=1.4.128 | 17 | [`super-lazy-dog-1.1.2-mc1.20.4.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.2-mc1.20.4/super-lazy-dog-1.1.2-mc1.20.4.jar) | ⚙ |
+| **1.20.3** | >=1.4.128 | 17 | [`super-lazy-dog-1.1.2-mc1.20.3.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.2-mc1.20.3/super-lazy-dog-1.1.2-mc1.20.3.jar) | ⚙ |
+| **1.20.2** | >=1.4.119 | 17 | [`super-lazy-dog-1.1.2-mc1.20.2.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.2-mc1.20.2/super-lazy-dog-1.1.2-mc1.20.2.jar) | ⚙ |
+| **1.20.1** | >=1.4.112 | 17 | [`super-lazy-dog-1.1.2-mc1.20.1.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.2-mc1.20.1/super-lazy-dog-1.1.2-mc1.20.1.jar) | ✅ |
+| **1.20** | >=1.4.112 | 17 | [`super-lazy-dog-1.1.2-mc1.20.jar`](https://github.com/nobody08243/super-lazy-dog/releases/download/v1.1.2-mc1.20/super-lazy-dog-1.1.2-mc1.20.jar) | ⚙ |
 
 ## 依赖
 
@@ -62,7 +62,7 @@ Minecraft **1.21.11** · Fabric · **Carpet 附属模组**
 ## 安装
 
 1. 装好对应 Minecraft 1.21.11 的 Fabric Loader 和 Fabric Carpet。
-2. 把对应你游戏版本的那个 jar（见[下载](#下载)，例如 `super-lazy-dog-1.1.1-mc1.21.11.jar`）放进 `mods` 文件夹。
+2. 把对应你游戏版本的那个 jar（见[下载](#下载)，例如 `super-lazy-dog-1.1.2-mc1.21.11.jar`）放进 `mods` 文件夹。
 3. 启动游戏 / 服务器，用 `/carpet` 命令开关规则（见[命令](#命令)）。
 
 所有规则都是服务端逻辑（单人游戏里由内置服务端执行）。模组没有任何渲染、HUD 和网络包，在服务器上玩时只需要装在服务端。
@@ -79,7 +79,8 @@ Minecraft **1.21.11** · Fabric · **Carpet 附属模组**
 | `trialSpawnerGhost` | 试炼刷怪笼幽灵化（liuyuexiaoyu1） | 试炼刷怪笼变成幽灵方块 |
 | `vaultGhost` | 宝库幽灵化（liuyuexiaoyu1） | 宝库变成幽灵方块（普通宝库和不祥宝库共用一个开关） |
 | `reinforcedDeepslateGhost` | 强化深板岩幽灵化（liuyuexiaoyu1） | 强化深板岩变成幽灵方块 |
-| `endPortalFrameGhost` | 末地传送门框架幽灵化（liuyuexiaoyu1） | 末地传送门框架变成幽灵方块，上面可以放铁轨 |
+| `endPortalFrameGhost` | 末地传送门框架幽灵化（liuyuexiaoyu1） | 末地传送门框架变成幽灵方块，上面可以放铁轨、红石粉 |
+| `endPortalGhost` | 末地传送门幽灵化（liuyuexiaoyu1） | 末地传送门方块变成幽灵方块：活塞能顶穿，玩家以外的实体穿过去不传送；玩家照原版被传送 |
 
 ### 幽灵方块的效果
 
@@ -90,9 +91,9 @@ Minecraft **1.21.11** · Fabric · **Carpet 附属模组**
 - **玩家挖不动**（挖掘速度 -1）。
 - **炸不掉**（爆炸抗性 1200，和黑曜石一样）。
 - **不导红石**。
-- **铁轨放在上面不会掉**（仅末地传送门框架）：原版框架只有 13/16 高，铁轨放上去会掉；打开 `endPortalFrameGhost` 后，普通 / 动力 / 探测 / 激活铁轨都能放在框架上不掉，活塞穿过框架、框架暂时消失的那一小会儿也不掉。
+- **对支撑判定算完整方块**：幽灵方块回答「支撑面」查询时按满格方块算，铁轨、红石粉、火把、按钮等都能放在上面且不掉（原版框架只有 13/16 高、末地传送门方块完全没有碰撞，都撑不住）；活塞把幽灵方块顶掉、等它放回的那约 1 秒也算撑住。
 
-5 种方块各有一个开关，互不影响。
+6 种方块各有一个开关，互不影响。
 
 ### 岩浆与水（`lavaWaterNoStone`）
 
@@ -154,7 +155,7 @@ Minecraft **1.21.11** · Fabric · **Carpet 附属模组**
 ## 已知限制
 
 - 活塞穿过时的保护记录只存在内存里：约 1 秒后放回；如果服务器正好在这 1 秒内关闭，被移走的方块不会自动放回。
-- 幽灵方块只有上面 5 种方块；紫水晶芽 / 紫水晶簇不算在内。
+- 幽灵方块只有上面 6 种方块；紫水晶芽 / 紫水晶簇不算在内。
 - `lavaWaterNoStone` 只管「流动岩浆水平贴水 → 圆石」；水在流动岩浆正上方、黑曜石、石头、玄武岩的生成逻辑全部走原版。
 - 该开关打开时，岩浆格不会被侧面或上方流来的水替换掉（两处兜底；原版是靠先凝固成圆石挡住这一步的），岩浆和水照常流进空气。
 
@@ -210,7 +211,7 @@ super-lazy-dog-1.1.1/
 
 | 本模组的内容 | 改自 | 作者 / 来源 |
 | --- | --- | --- |
-| 5 个幽灵方块规则（`buddingAmethystGhost`、`trialSpawnerGhost`、`vaultGhost`、`reinforcedDeepslateGhost`、`endPortalFrameGhost`）：玩家以外的实体和活塞可穿过、挖不动、炸不掉、不导红石，以及「活塞穿过后把方块原样放回」的机制（`GhostRestore`） | [Carpet-Igny-Addition](https://github.com/liuyuexiaoyu1/Carpet-Igny-Addition) 的 `transparentNightmarishBlock` 规则 | **liuyuexiaoyu1**（GitHub） |
+| 6 个幽灵方块规则（`buddingAmethystGhost`、`trialSpawnerGhost`、`vaultGhost`、`reinforcedDeepslateGhost`、`endPortalFrameGhost`、`endPortalGhost`）：玩家以外的实体和活塞可穿过、挖不动、炸不掉、不导红石，以及「活塞穿过后把方块原样放回」的机制（`GhostRestore`） | [Carpet-Igny-Addition](https://github.com/liuyuexiaoyu1/Carpet-Igny-Addition) 的 `transparentNightmarishBlock` 规则 | **liuyuexiaoyu1**（GitHub） |
 | 图标 / 封面（`docs/cover.png`、`assets/super-lazy-dog/icon.png`） | Fabric Carpet 的图标（`assets/carpet/icon.png`），在右上角加了一枚黑白「lazy」徽标 | Fabric Carpet 作者 gnembon 及贡献者；徽标由 nobody08243 & AI 绘制 |
 | 其余全部内容：`waterloggedBlocksBlastable`、`obsidianBlastResistanceOne`、`ancientDebrisBlastResistanceOne`、`lavaWaterNoStone`、`/carpet super-lazy-dog` 命令视图、中英文翻译 | 本模组原创 | nobody08243 & AI |
 
