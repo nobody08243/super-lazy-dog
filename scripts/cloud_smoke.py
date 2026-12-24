@@ -372,6 +372,8 @@ def main():
     ap.add_argument("--java", default=os.environ.get("JAVA_HOME", "") + "/bin/java" if os.environ.get("JAVA_HOME") else "java")
     ap.add_argument("--rcon-port", type=int, default=25575)
     ap.add_argument("--port", type=int, default=25565)
+    ap.add_argument("--dist", help="copy the built jar into this directory as super-lazy-dog-<version>-mc<mc>.jar")
+    ap.add_argument("--build-only", action="store_true", help="stop after building (no server test)")
     args = ap.parse_args()
 
     entries = {e["mc"]: e for e in json.load(open(os.path.join(HERE, "versions.json"), encoding="utf-8"))}
@@ -394,6 +396,19 @@ def main():
             download(f"{CARPET_MAVEN}/{enc}/fabric-carpet-{enc}.jar", carpet_jar)
     else:
         jar, carpet_jar = build_jar(entry, work, args.gradle)
+
+    if args.dist:
+        ver = "?"
+        for line in open(os.path.join(REPO, "gradle.properties"), encoding="utf-8"):
+            if line.startswith("mod_version="):
+                ver = line.split("=", 1)[1].strip()
+        os.makedirs(args.dist, exist_ok=True)
+        out = os.path.join(args.dist, f"super-lazy-dog-{ver}-mc{args.mc}.jar")
+        shutil.copy2(jar, out)
+        log(f"copied jar to {out}")
+    if args.build_only:
+        print(f"[SLD-BUILD] OK {args.mc}", flush=True)
+        return 0
 
     proc, srv, logf = start_server(entry, jar, carpet_jar, work, args.java, args.rcon_port, args.port)
     try:

@@ -4,7 +4,7 @@ import carpet.api.settings.Rule;
 import carpet.api.settings.RuleCategory;
 
 /**
- * 本模组全部 7 个开关（1.20.x 没有试炼刷怪笼和宝库方块），默认全关（关着 = 原版）。
+ * 本模组全部 8 个开关（1.20.x 没有试炼刷怪笼和宝库方块），默认全关（关着 = 原版）。
  * 效果都是运行时读这些开关，不改方块和注册表，所以关掉后立刻恢复原版。
  */
 public final class SldSettings {
@@ -45,4 +45,8 @@ public final class SldSettings {
 	/** 末地传送门框架幽灵化。 */
 	@Rule(categories = {RuleCategory.FEATURE, RuleCategory.SURVIVAL})
 	public static boolean endPortalFrameGhost = false;
+
+	/** 末地传送门方块幽灵化（单独开关；玩家踩进去照原版传送，其它实体不传送）。 */
+	@Rule(categories = {RuleCategory.FEATURE, RuleCategory.SURVIVAL})
+	public static boolean endPortalGhost = false;
 }

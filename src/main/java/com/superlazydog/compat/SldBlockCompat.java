@@ -49,6 +49,9 @@ public final class SldBlockCompat {
 		if (block == Blocks.END_PORTAL_FRAME) {
 			return SldSettings.endPortalFrameGhost;
 		}
+		if (block == Blocks.END_PORTAL) {
+			return SldSettings.endPortalGhost;
+		}
 		return false;
 	}
 
@@ -58,6 +61,7 @@ public final class SldBlockCompat {
 				|| SldSettings.trialSpawnerGhost
 				|| SldSettings.vaultGhost
 				|| SldSettings.reinforcedDeepslateGhost
-				|| SldSettings.endPortalFrameGhost;
+				|| SldSettings.endPortalFrameGhost
+				|| SldSettings.endPortalGhost;
 	}
 }

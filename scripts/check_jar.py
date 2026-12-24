@@ -25,6 +25,7 @@ RULES = [
     "vaultGhost",
     "reinforcedDeepslateGhost",
     "endPortalFrameGhost",
+    "endPortalGhost",
 ]
 PREFIXES = ["carpet", "super-lazy-dog"]
 errors = []

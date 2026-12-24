@@ -3,7 +3,6 @@
   "package": "com.superlazydog.mixins",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
-    "BaseRailBlockMixin",
     "BlockMixin",
     "BlockStateBaseMixin",
     "ExplosionDamageCalculatorMixin",

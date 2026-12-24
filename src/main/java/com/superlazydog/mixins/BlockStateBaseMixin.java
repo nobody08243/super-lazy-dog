@@ -1,9 +1,12 @@
 package com.superlazydog.mixins;
 
 import com.superlazydog.compat.SldBlockCompat;
+import com.superlazydog.ghost.GhostRestore;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.SupportType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.PushReaction;
@@ -43,6 +46,22 @@ public abstract class BlockStateBaseMixin {
 		}
 		if (context instanceof EntityCollisionContext entityContext && !(entityContext.getEntity() instanceof Player)) {
 			cir.setReturnValue(Shapes.empty());
+		}
+	}
+
+	/**
+	 * 幽灵方块对「支撑面」判定来说算完整方块：铁轨要 RIGID（12x12 撑到顶）、火把要 CENTER 等，
+	 * 末地传送门框架（13/16 高）和末地传送门方块（无碰撞）原版都撑不住；
+	 * 活塞刚把幽灵方块顶掉、等着放回的那一小会儿（GhostRestore.isPending）也算撑住。
+	 */
+	@Inject(
+			method = "isFaceSturdy(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;Lnet/minecraft/world/level/block/SupportType;)Z",
+			at = @At("HEAD"),
+			cancellable = true
+	)
+	private void sld$faceSturdy(BlockGetter level, BlockPos pos, Direction direction, SupportType supportType, CallbackInfoReturnable<Boolean> cir) {
+		if (isGhostState() || GhostRestore.isPending(level, pos)) {
+			cir.setReturnValue(true);
 		}
 	}
 

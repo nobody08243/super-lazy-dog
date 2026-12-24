@@ -22,7 +22,7 @@
   "super-lazy-dog.rule.reinforcedDeepslateGhost.extra.0": "Based on transparentNightmarishBlock from Carpet-Igny-Addition (GitHub: liuyuexiaoyu1)",
   "super-lazy-dog.rule.endPortalFrameGhost.name": "Ghost End Portal Frame (liuyuexiaoyu1)",
   "super-lazy-dog.rule.endPortalFrameGhost.desc": "Ghost block: entities other than the player and pistons pass through it (it returns after a piston passes), it cannot be mined or blown up and it does not carry redstone",
-  "super-lazy-dog.rule.endPortalFrameGhost.extra.0": "Rails can be placed on top and stay (a vanilla end portal frame is only 13/16 high, so rails cannot be placed on it)",
+  "super-lazy-dog.rule.endPortalFrameGhost.extra.0": "Rails, redstone dust and similar can be placed on top and stay (a vanilla end portal frame is only 13/16 high, so rails cannot be placed on it)",
   "super-lazy-dog.rule.endPortalFrameGhost.extra.1": "Based on transparentNightmarishBlock from Carpet-Igny-Addition (GitHub: liuyuexiaoyu1)",
   "carpet.rule.waterloggedBlocksBlastable.name": "Waterlogged Blocks Can Be Blasted",
   "carpet.rule.waterloggedBlocksBlastable.desc": "TNT and other explosions destroy waterlogged blocks like normal blocks - the water inside no longer shields them",
@@ -47,6 +47,14 @@
   "carpet.rule.reinforcedDeepslateGhost.extra.0": "Based on transparentNightmarishBlock from Carpet-Igny-Addition (GitHub: liuyuexiaoyu1)",
   "carpet.rule.endPortalFrameGhost.name": "Ghost End Portal Frame (liuyuexiaoyu1)",
   "carpet.rule.endPortalFrameGhost.desc": "Ghost block: entities other than the player and pistons pass through it (it returns after a piston passes), it cannot be mined or blown up and it does not carry redstone",
-  "carpet.rule.endPortalFrameGhost.extra.0": "Rails can be placed on top and stay (a vanilla end portal frame is only 13/16 high, so rails cannot be placed on it)",
-  "carpet.rule.endPortalFrameGhost.extra.1": "Based on transparentNightmarishBlock from Carpet-Igny-Addition (GitHub: liuyuexiaoyu1)"
+  "carpet.rule.endPortalFrameGhost.extra.0": "Rails, redstone dust and similar can be placed on top and stay (a vanilla end portal frame is only 13/16 high, so rails cannot be placed on it)",
+  "carpet.rule.endPortalFrameGhost.extra.1": "Based on transparentNightmarishBlock from Carpet-Igny-Addition (GitHub: liuyuexiaoyu1)",
+  "super-lazy-dog.rule.endPortalGhost.name": "Ghost End Portal (liuyuexiaoyu1)",
+  "carpet.rule.endPortalGhost.name": "Ghost End Portal (liuyuexiaoyu1)",
+  "super-lazy-dog.rule.endPortalGhost.desc": "Ghost block: pistons pass through it (it returns after a piston passes), entities other than the player pass through without being teleported, it cannot be mined or blown up and it does not carry redstone",
+  "carpet.rule.endPortalGhost.desc": "Ghost block: pistons pass through it (it returns after a piston passes), entities other than the player pass through without being teleported, it cannot be mined or blown up and it does not carry redstone",
+  "super-lazy-dog.rule.endPortalGhost.extra.0": "Rails, redstone dust and similar can be placed on top; players walking into it are still teleported as in vanilla",
+  "carpet.rule.endPortalGhost.extra.0": "Rails, redstone dust and similar can be placed on top; players walking into it are still teleported as in vanilla",
+  "super-lazy-dog.rule.endPortalGhost.extra.1": "Based on transparentNightmarishBlock from Carpet-Igny-Addition (GitHub: liuyuexiaoyu1)",
+  "carpet.rule.endPortalGhost.extra.1": "Based on transparentNightmarishBlock from Carpet-Igny-Addition (GitHub: liuyuexiaoyu1)"
 }
