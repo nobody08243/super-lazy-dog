@@ -49,7 +49,7 @@
    - 特别容易变的两处：`getBlockExplosionResistance`（1.21.11 才搬到 `ExplosionDamageCalculator` 上）和 `isPushable` 的参数列表。
 4. 如果 `Blocks.VAULT` 在新版本拆成了两个方块（普通 / 不祥），在 `SldBlockCompat.isGhostBlock` 里给新方块也返回 `SldSettings.vaultGhost`。
 5. 构建后用 `javap -v` 看产物里注解值已经变成 `class_xxx` / `method_xxx`（说明 Loom 的 Mixin 重映射生效了），再进游戏验证：
-   - `/carpet super-lazy-dog list`（以及别名 `/super-lazy-dog list`）只列本模组 9 条规则；`/carpet list` 里也能看到这 9 条（因为规则同时注册进了 Carpet 主管理器，这才是 Carpet 附属模组的标准形态）
+   - `/carpet super-lazy-dog list`（以及别名 `/super-lazy-dog list`）只列本模组 10 条规则；`/carpet list` 里也能看到这 10 条（因为规则同时注册进了 Carpet 主管理器，这才是 Carpet 附属模组的标准形态）
    - 含水方块、黑曜石、5 个幽灵方块各测一次开/关
 6. 按需更新 `README.md` 的依赖版本表和本文件里的注入点表。
 

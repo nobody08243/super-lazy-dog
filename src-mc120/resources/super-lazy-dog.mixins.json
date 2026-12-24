@@ -5,6 +5,7 @@
   "mixins": [
     "BlockMixin",
     "BlockStateBaseMixin",
+    "EndPortalBlockMixin",
     "ExplosionDamageCalculatorMixin",
     "FlowingFluidMixin",
     "LavaFluidMixin",

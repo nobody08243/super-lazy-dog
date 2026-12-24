@@ -153,8 +153,8 @@ def build_jar(entry, work, gradle):
     proj = os.path.join(work, "proj")
     shutil.rmtree(proj, ignore_errors=True)
     os.makedirs(os.path.join(proj, "libs"))
-    for name in ("src", "src-mc26", "src-mc120", "src-mc1205", "build.gradle", "settings.gradle", "gradle.properties",
-                 "gradle", "gradlew", "gradlew.bat", "LICENSE", "scripts"):
+    for name in ("src", "src-mc26", "src-mc1214", "src-mc1215", "src-mc120", "src-mc1205", "build.gradle",
+                 "settings.gradle", "gradle.properties", "gradle", "gradlew", "gradlew.bat", "LICENSE", "scripts"):
         src = os.path.join(REPO, name)
         if os.path.isdir(src):
             shutil.copytree(src, os.path.join(proj, name))
@@ -195,6 +195,19 @@ def build_jar(entry, work, gradle):
                     dst = os.path.join(proj, "src", "main", rel)
                     os.makedirs(os.path.dirname(dst), exist_ok=True)
                     shutil.copy2(src, dst)
+    elif kind in ("1214", "1215"):
+        set_prop(props, "mc_unobfuscated", "false")
+        set_prop(props, "java_version", "21")
+        overlay = f"src-mc{kind}"
+        if not os.path.isdir(os.path.join(proj, overlay)):
+            raise RuntimeError(f"overlay directory missing: {overlay}")
+        for root_dir, _, files in os.walk(os.path.join(proj, overlay)):
+            for f in files:
+                src = os.path.join(root_dir, f)
+                rel = os.path.relpath(src, os.path.join(proj, overlay))
+                dst = os.path.join(proj, "src", "main", rel)
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                shutil.copy2(src, dst)
     elif kind == "120":
         set_prop(props, "mc_unobfuscated", "false")
         set_prop(props, "java_version", "21" if mc in ("1.20.5", "1.20.6") else "17")
@@ -275,7 +288,8 @@ BLOCKS = ["air", "oak_slab", "obsidian", "crying_obsidian", "ancient_debris", "b
 
 
 RULES_120 = ["waterloggedBlocksBlastable", "obsidianBlastResistanceOne", "ancientDebrisBlastResistanceOne",
-             "lavaWaterNoStone", "buddingAmethystGhost", "reinforcedDeepslateGhost", "endPortalFrameGhost"]
+             "lavaWaterNoStone", "buddingAmethystGhost", "reinforcedDeepslateGhost", "endPortalFrameGhost",
+             "endPortalGhost"]
 RULES_FULL = RULES_120 + ["trialSpawnerGhost", "vaultGhost"]
 
 

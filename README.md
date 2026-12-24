@@ -18,7 +18,7 @@ A small Carpet add-on that packs 9 independent rules for the "annoying" blocks: 
 
 Every build has the same set of rules — pick the file that matches your Minecraft version (newest first). Clicking the file name downloads it directly.
 
-1.20.x has no trial spawner / vault blocks, so the 1.20.x builds ship 7 rules (`trialSpawnerGhost` and `vaultGhost` are absent); 1.21+ ships 9.
+1.20.x has no trial spawner / vault blocks, so the 1.20.x builds ship 8 rules (`trialSpawnerGhost` and `vaultGhost` are absent); 1.21+ ships 10.
 
 | Minecraft | Fabric Carpet | Java | Download | Runtime test |
 | --- | --- | --- | --- | --- |
@@ -69,7 +69,7 @@ All rules are server-side logic (in single-player the integrated server runs the
 
 ## Rules
 
-All 9 rules default to `false`.
+All 10 rules default to `false`.
 
 | Rule | Display name | What it does |
 | --- | --- | --- |
@@ -82,6 +82,7 @@ All 9 rules default to `false`.
 | `vaultGhost` | Ghost Vault (liuyuexiaoyu1) | Vault becomes a ghost block (covers both the normal vault and the ominous vault) |
 | `reinforcedDeepslateGhost` | Ghost Reinforced Deepslate (liuyuexiaoyu1) | Reinforced deepslate becomes a ghost block |
 | `endPortalFrameGhost` | Ghost End Portal Frame (liuyuexiaoyu1) | End portal frame becomes a ghost block, and rails can sit on top of it |
+| `endPortalGhost` | Ghost End Portal (liuyuexiaoyu1) | End portal block becomes a ghost block: pistons pass through, entities other than the player pass through without being teleported; players are still teleported as in vanilla |
 
 ### Ghost blocks
 
@@ -92,9 +93,9 @@ A ghost block still looks the same and stays where it is, but:
 - **Cannot be mined** by the player (destroy speed -1).
 - **Cannot be blown up** (blast resistance 1200, the same as obsidian).
 - **Does not conduct redstone**.
-- **Rails stay on top** (end portal frame only): a vanilla end portal frame is 13/16 high, so rails pop off it. With `endPortalFrameGhost` on, normal / powered / detector / activator rails can be placed on the frame and stay there — also while a piston is passing through the frame and it is temporarily gone.
+- **Count as full blocks for support**: ghost blocks answer "sturdy face" queries like a full block, so rails, redstone dust, torches, buttons etc. can be placed on top and stay (the ghost end portal frame is only 13/16 high and the ghost end portal has no collision at all in vanilla); this also holds for the ~1 s while a piston has pushed a ghost block out and it is waiting to be restored.
 
-Each of the 5 blocks has its own switch and they do not affect each other.
+Each of the 6 blocks has its own switch and they do not affect each other.
 
 ### Lava + water behaviour (`lavaWaterNoStone`)
 
@@ -110,11 +111,11 @@ Both fluids keep flowing into air normally; only the sideways flowing-lava → c
 
 ## Commands
 
-The 9 rules are registered into Carpet's main settings manager, so `/carpet`, `/carpet list` and `/carpet <rule> <value>` work exactly like for any other Carpet add-on. In addition the mod provides a filtered view under `/carpet super-lazy-dog` that lists only this mod's rules:
+The 10 rules are registered into Carpet's main settings manager, so `/carpet`, `/carpet list` and `/carpet <rule> <value>` work exactly like for any other Carpet add-on. In addition the mod provides a filtered view under `/carpet super-lazy-dog` that lists only this mod's rules:
 
 ```
 /carpet super-lazy-dog                          # only the rules of this mod that are currently modified
-/carpet super-lazy-dog list                     # all 9 rules of this mod
+/carpet super-lazy-dog list                     # all 10 rules of this mod
 /carpet super-lazy-dog <rule>                   # description and current value of one rule
 /carpet super-lazy-dog <rule> true|false        # toggle (temporary until world/server restart; chat offers [Change permanently?])
 /carpet super-lazy-dog setDefault <rule> true   # make the value permanent

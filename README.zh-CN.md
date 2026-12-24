@@ -18,7 +18,7 @@ Minecraft **1.21.11** · Fabric · **Carpet 附属模组**
 
 每个版本的规则基本一样，按你的 Minecraft 版本选对应文件即可（新版本在上）。点文件名直接下载。
 
-1.20.x 没有试炼刷怪笼和宝库方块，所以 1.20.x 的构建只有 7 条规则（`trialSpawnerGhost`、`vaultGhost` 不出现）；1.21+ 是 9 条。
+1.20.x 没有试炼刷怪笼和宝库方块，所以 1.20.x 的构建只有 8 条规则（`trialSpawnerGhost`、`vaultGhost` 不出现）；1.21+ 是 10 条。
 
 | Minecraft | Fabric Carpet | Java | 下载 | 实机测试 |
 | --- | --- | --- | --- | --- |
@@ -108,11 +108,11 @@ Minecraft **1.21.11** · Fabric · **Carpet 附属模组**
 
 ## 命令
 
-9 条规则注册在 Carpet 主管理器里，所以 `/carpet`、`/carpet list`、`/carpet <规则名> <值>` 和别的 Carpet 附属模组一样能用。另外还有一个只看本模组规则的过滤入口 `/carpet super-lazy-dog`：
+10 条规则注册在 Carpet 主管理器里，所以 `/carpet`、`/carpet list`、`/carpet <规则名> <值>` 和别的 Carpet 附属模组一样能用。另外还有一个只看本模组规则的过滤入口 `/carpet super-lazy-dog`：
 
 ```
 /carpet super-lazy-dog                          # 只看本模组当前被改过的规则
-/carpet super-lazy-dog list                     # 只列本模组全部 9 条规则
+/carpet super-lazy-dog list                     # 只列本模组全部 10 条规则
 /carpet super-lazy-dog <规则名>                 # 看这条规则的说明和当前值
 /carpet super-lazy-dog <规则名> true|false      # 切换（临时，重启世界/服务器后失效；聊天栏会出 [Change permanently?]）
 /carpet super-lazy-dog setDefault <规则名> true # 设为永久
@@ -194,7 +194,7 @@ super-lazy-dog-1.1.1/
     ├── java/com/superlazydog/
     │   ├── SuperLazyDogMod.java          入口：注册 Carpet 扩展
     │   ├── SldExtension.java             CarpetExtension：注册规则 + 读取 lang + 命令镜像
-    │   ├── SldSettings.java              9 条规则的开关（默认全 false）
+    │   ├── SldSettings.java              10 条规则的开关（默认全 false）
     │   ├── compat/SldBlockCompat.java    唯一直接点名具体方块的地方
     │   ├── ghost/GhostRestore.java       活塞穿过幽灵方块后的「原样放回」
     │   └── mixins/                       9 个 Mixin（见 PORTING.md）
